@@ -46,7 +46,7 @@ const userSchema = new mongoose.Schema(
     // App Preferences
     currency: {
       type: String,
-      default: 'USD',
+      default: 'INR',
       enum: ['USD', 'EUR', 'GBP', 'INR', 'CAD', 'AUD', 'JPY', 'CNY']
     },
     dateFormat: {
