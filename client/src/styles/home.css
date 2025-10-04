@@ -1,0 +1,158 @@
+/* Home Page Styles */
+
+.hero-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Video Background */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -20;
+}
+
+/* Video Overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: -10;
+}
+
+/* Brand Name */
+.brand-name {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  z-index: 10;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+  letter-spacing: -2px;
+}
+
+/* Auth Buttons Container */
+.auth-buttons {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  display: flex;
+  gap: 16px;
+  z-index: 10;
+}
+
+/* Auth Button Styles */
+.auth-btn {
+  position: relative;
+  width: 96px;
+  height: 48px;
+  background: white;
+  color: black;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.auth-btn:hover {
+  background: #f9fafb;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: scale(1.05);
+}
+
+.auth-btn span {
+  position: relative;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.auth-btn:hover span {
+  transform: translateY(-4px);
+}
+
+/* Hero Text */
+.hero-text {
+  position: absolute;
+  bottom: 128px;
+  right: 48px;
+  font-size: 5rem;
+  font-weight: 700;
+  color: white;
+  z-index: 10;
+  line-height: 1.1;
+  text-align: right;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+}
+
+.hero-text .subtitle {
+  font-size: 4.5rem;
+  font-weight: 500;
+  display: block;
+  margin-top: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .brand-name {
+    font-size: 2rem;
+    top: 24px;
+  }
+  
+  .auth-buttons {
+    top: 24px;
+    right: 24px;
+    gap: 12px;
+  }
+  
+  .auth-btn {
+    width: 80px;
+    height: 40px;
+    font-size: 12px;
+  }
+  
+  .hero-text {
+    bottom: 32px;
+    right: 32px;
+    font-size: 2rem;
+  }
+  
+  .hero-text .subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 1.5rem;
+  }
+  
+  .auth-btn {
+    width: 70px;
+    height: 36px;
+    font-size: 11px;
+  }
+  
+  .hero-text {
+    font-size: 1.5rem;
+    bottom: 24px;
+    right: 24px;
+  }
+  
+  .hero-text .subtitle {
+    font-size: 1.25rem;
+  }
+}
