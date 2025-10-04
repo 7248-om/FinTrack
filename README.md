@@ -46,6 +46,7 @@ fintrack-mern/
 
 ## 🚀 Features
 - 🔐 **User Authentication** – Secure login & signup (JWT)
+- 🎭 **Demo Mode** – Try FinTrack with realistic sample data
 - 💳 **Expense & Income Tracking** – Add, edit, delete, categorize transactions
 - 📊 **Analytics Dashboard** – Charts & insights for better financial decisions
 - 🧠 **AI/ML Features**
@@ -115,6 +116,50 @@ fintrack-mern/
    - Frontend: http://localhost:5173
    - Backend API: http://localhost:3000
    - ML Service: http://localhost:5001
+
+## 🎭 Demo Mode
+
+FinTrack includes a comprehensive demo mode that allows users to explore the application with realistic financial data without creating a permanent account.
+
+### How Demo Mode Works
+
+📱 **Easy Access**: Click "Try Demo" on the login page
+📊 **Realistic Data**: Pre-loaded with 3 months of sample financial transactions
+👤 **Temporary Account**: Demo sessions last 2 hours
+🔄 **Reset Option**: Reset demo data anytime to start fresh
+
+### Sample Data Includes
+
+- **50+ Realistic Transactions**: Income, expenses, and transfers
+- **15 Categories**: Food, Transportation, Shopping, Bills, etc.
+- **4 Sample Budgets**: Different scenarios including over-budget alerts
+- **AI Insights**: Spending predictions and recommendations
+- **Starting Balance**: $3,000 - $9,000 (calculated from transactions)
+
+### Demo API Endpoints
+
+```bash
+# Start demo session
+POST /api/auth/demo-login
+
+# Get demo information
+GET /api/auth/demo-info
+
+# Reset demo data (authenticated demo users only)
+POST /api/auth/demo-reset
+```
+
+### Demo Limitations
+
+- ⏱️ Sessions expire after 2 hours
+- 📧 Email notifications disabled
+- 🔒 Account settings restricted
+- 📤 Data export limited
+- 🔐 Password changes not allowed
+
+### Converting Demo to Real Account
+
+Users can seamlessly upgrade from demo mode to a real account while preserving their experience with the interface.
 
 ## 🔧 Technologies Used
 

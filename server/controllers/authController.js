@@ -9,6 +9,7 @@ import {
   NotFoundError,
   ConflictError 
 } from '../middleware/errorHandler.js';
+import { seedDemoData, resetDemoData } from '../utils/demoSeeder.js';
 
 // @desc    Register new user
 // @route   POST /api/auth/register
@@ -394,5 +395,164 @@ export const deleteAccount = catchAsync(async (req, res, next) => {
   res.json({
     success: true,
     message: 'Account deactivated successfully'
+  });
+});
+
+// @desc    Demo login - create demo user with pre-populated data
+// @route   POST /api/auth/demo-login
+// @access  Public
+export const demoLogin = catchAsync(async (req, res, next) => {
+  try {
+    console.log('🎭 Starting demo login process...');
+    
+    // Check if there are any existing demo users that can be reused
+    const existingDemoUser = await User.findOne({
+      isDemo: true,
+      demoExpiresAt: { $gt: new Date() }
+    }).sort({ createdAt: -1 });
+    
+    let user;
+    let seedResult;
+    
+    if (existingDemoUser && Math.random() > 0.5) {
+      // 50% chance to reuse existing demo user (for performance)
+      user = existingDemoUser;
+      console.log('♻️ Reusing existing demo user:', user.email);
+    } else {
+      // Create new demo user
+      user = await User.createDemoUser();
+      console.log('✨ Created new demo user:', user.email);
+      
+      // Seed demo data
+      seedResult = await seedDemoData(user._id);
+      console.log('📊 Demo data seeded successfully');
+    }
+    
+    // Generate token
+    const token = generateToken(user._id);
+    
+    // Set cookie with shorter expiration for demo
+    const cookieOptions = {
+      expires: new Date(Date.now() + 2 * 60 * 60 * 1000), // 2 hours
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax'
+    };
+    
+    res.cookie('demo_token', token, cookieOptions);
+    
+    res.json({
+      success: true,
+      message: 'Demo login successful! Explore FinTrack with realistic data.',
+      data: {
+        user: user.toJSON(),
+        token,
+        demo: {
+          active: true,
+          expiresAt: user.demoExpiresAt,
+          sessionId: user.demoSessionId,
+          message: 'You are in demo mode with pre-loaded financial data',
+          dataSeeded: seedResult ? {
+            categories: seedResult.categories,
+            transactions: seedResult.transactions,
+            budgets: seedResult.budgets,
+            insights: seedResult.insights,
+            startingBalance: seedResult.finalBalance
+          } : null
+        }
+      }
+    });
+    
+  } catch (error) {
+    console.error('❌ Demo login error:', error);
+    return next(new Error('Failed to create demo session. Please try again.'));
+  }
+});
+
+// @desc    Reset demo data for current demo user
+// @route   POST /api/auth/demo-reset
+// @access  Private (Demo users only)
+export const resetDemo = catchAsync(async (req, res, next) => {
+  // Check if user is a demo user
+  if (!req.user.isDemo) {
+    return next(new ValidationError('This endpoint is only available for demo users'));
+  }
+  
+  try {
+    console.log('🔄 Resetting demo data for user:', req.user._id);
+    
+    // Reset demo data
+    const seedResult = await resetDemoData(req.user._id);
+    
+    // Extend demo session
+    await User.findByIdAndUpdate(req.user._id, {
+      demoExpiresAt: new Date(Date.now() + 2 * 60 * 60 * 1000) // Extend by 2 hours
+    });
+    
+    res.json({
+      success: true,
+      message: 'Demo data reset successfully! Fresh financial data has been loaded.',
+      data: {
+        demo: {
+          active: true,
+          reset: true,
+          dataSeeded: {
+            categories: seedResult.categories,
+            transactions: seedResult.transactions,
+            budgets: seedResult.budgets,
+            insights: seedResult.insights,
+            newBalance: seedResult.finalBalance
+          }
+        }
+      }
+    });
+    
+  } catch (error) {
+    console.error('❌ Demo reset error:', error);
+    return next(new Error('Failed to reset demo data. Please try again.'));
+  }
+});
+
+// @desc    Get demo info and limitations
+// @route   GET /api/auth/demo-info
+// @access  Public
+export const getDemoInfo = catchAsync(async (req, res, next) => {
+  const demoInfo = {
+    description: 'Experience FinTrack with realistic financial data',
+    features: [
+      '💰 Pre-loaded transactions from the last 3 months',
+      '📊 Sample budgets with realistic spending patterns',
+      '🏷️ Multiple income and expense categories',
+      '🤖 AI-powered financial insights and recommendations',
+      '📈 Interactive charts and spending analytics',
+      '⚡ Real-time budget tracking and alerts'
+    ],
+    limitations: [
+      '⏱️ Demo session expires in 2 hours',
+      '📧 Email notifications are disabled',
+      '🔒 Some account settings are restricted',
+      '📤 Data export is limited',
+      '🔐 Password changes not allowed',
+      '👤 Account deletion not available'
+    ],
+    sampleData: {
+      startingBalance: '$3,000 - $9,000',
+      transactionCount: '50+ realistic transactions',
+      categories: '15 pre-defined categories',
+      budgets: '4 sample budgets with different scenarios',
+      timeframe: 'Last 3 months of financial activity'
+    },
+    tips: [
+      'Try adding new transactions to see real-time updates',
+      'Explore the budget section to see over-budget alerts',
+      'Check out AI insights for spending recommendations',
+      'View reports and analytics for spending patterns',
+      'Create a real account to keep your data permanently'
+    ]
+  };
+  
+  res.json({
+    success: true,
+    data: demoInfo
   });
 });

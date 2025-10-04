@@ -25,6 +25,9 @@ import {
   gracefulShutdown
 } from './middleware/errorHandler.js';
 
+// Import task scheduler
+import taskScheduler from './utils/taskScheduler.js';
+
 // Handle uncaught exceptions
 handleUncaughtExceptions();
 
@@ -156,6 +159,9 @@ const server = app.listen(PORT, () => {
   console.log(`🏥 Health: http://localhost:${PORT}/api/health`);
   console.log(`📚 API Docs: http://localhost:${PORT}/api`);
   console.log(`⏰ Started at: ${new Date().toLocaleString()}\n`);
+  
+  // Start background task scheduler
+  taskScheduler.start();
 });
 
 // Graceful shutdown handlers

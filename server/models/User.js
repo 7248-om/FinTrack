@@ -112,6 +112,20 @@ const userSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true
+    },
+    
+    // Demo Mode Fields
+    isDemo: {
+      type: Boolean,
+      default: false
+    },
+    demoExpiresAt: {
+      type: Date,
+      default: null
+    },
+    demoSessionId: {
+      type: String,
+      default: null
     }
   },
   { 
@@ -179,6 +193,82 @@ userSchema.methods.createPasswordResetToken = function() {
   this.passwordResetExpires = Date.now() + 10 * 60 * 1000;
   
   return resetToken;
+};
+
+// Static method to create demo user
+userSchema.statics.createDemoUser = async function() {
+  const crypto = require('crypto');
+  const sessionId = crypto.randomBytes(16).toString('hex');
+  const demoEmail = `demo_${sessionId}@fintrack.demo`;
+  
+  const demoUser = new this({
+    name: 'Demo User',
+    email: demoEmail,
+    password: 'demo123456', // Will be hashed by pre-save hook
+    role: 'user',
+    currency: 'USD',
+    isDemo: true,
+    demoSessionId: sessionId,
+    demoExpiresAt: new Date(Date.now() + 2 * 60 * 60 * 1000), // 2 hours
+    isEmailVerified: true,
+    isActive: true
+  });
+  
+  await demoUser.save();
+  return demoUser;
+};
+
+// Static method to cleanup expired demo users
+userSchema.statics.cleanupExpiredDemoUsers = async function() {
+  const now = new Date();
+  
+  // Find expired demo users
+  const expiredDemoUsers = await this.find({
+    isDemo: true,
+    demoExpiresAt: { $lt: now }
+  });
+  
+  // Clean up related data for each expired demo user
+  for (const user of expiredDemoUsers) {
+    await this.cleanupDemoUserData(user._id);
+  }
+  
+  // Delete expired demo users
+  const result = await this.deleteMany({
+    isDemo: true,
+    demoExpiresAt: { $lt: now }
+  });
+  
+  return result.deletedCount;
+};
+
+// Static method to cleanup all demo user data
+userSchema.statics.cleanupDemoUserData = async function(userId) {
+  const mongoose = require('mongoose');
+  
+  try {
+    // Get all models
+    const Transaction = mongoose.model('Transaction');
+    const Budget = mongoose.model('Budget');
+    const Category = mongoose.model('Category');
+    const Wallet = mongoose.model('Wallet');
+    const AIInsight = mongoose.model('AIInsight');
+    const AuditLog = mongoose.model('AuditLog');
+    
+    // Delete all related data
+    await Promise.all([
+      Transaction.deleteMany({ user: userId }),
+      Budget.deleteMany({ user: userId }),
+      Category.deleteMany({ user: userId }),
+      Wallet.deleteMany({ user: userId }),
+      AIInsight.deleteMany({ user: userId }),
+      AuditLog.deleteMany({ actor: userId })
+    ]);
+    
+    console.log(`Cleaned up demo user data for user: ${userId}`);
+  } catch (error) {
+    console.error(`Error cleaning up demo user data: ${error.message}`);
+  }
 };
 
 // Transform JSON output
