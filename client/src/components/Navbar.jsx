@@ -39,9 +39,9 @@ const Navbar = () => {
         >
           <span>Company</span>
           <svg className={`dropdown-arrow ${isCompanyHovered ? 'rotated' : ''}`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 15L12 9L6 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-
+        {/* ---> Add a up arrow on hover <--- */}
           {/* Dropdown Menu */}
           <div className={`company-dropdown ${isCompanyHovered ? 'visible' : ''}`}>
             <a href="#" className="dropdown-item">About</a>
