@@ -1,7 +1,7 @@
 import React from 'react'
 import coverVideo from '../src/assets/covervideo.mp4'
 import Navbar from '../src/components/Navbar'
-
+import TextEffect from '../src/components/texteffect'
 const Home = () => {
   return (
     <div className="hero-container">
@@ -36,10 +36,12 @@ const Home = () => {
       </div>
       
       {/* Hero Line Bottom Right */}
+      <TextEffect>
       <div className="hero-text">
         One app
         <span className="subtitle">for all needs</span>
       </div>
+      </TextEffect>
       
       {/* Bottom Navbar */}
       <Navbar />
