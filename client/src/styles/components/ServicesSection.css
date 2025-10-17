@@ -34,7 +34,7 @@ p {
   display: flex;
   gap: 2em;
   height: 150px;
-
+  padding-bottom: 20px;
 }
 
 /* Description */

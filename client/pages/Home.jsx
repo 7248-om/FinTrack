@@ -1,13 +1,11 @@
 import React from "react";
-// import Lenis from "@studio-freight/lenis";
-// import gsap from "gsap";
-// import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ReactLenis, useLenis } from 'lenis/react'
 import coverVideo from "../src/assets/covervideo.mp4";
 import Navbar from "../src/components/Navbar";
 import TextEffect from "../src/components/texteffect";
 import ServicesSection from "../src/components/ServicesSection";
 import HorizontalStory from "../src/components/HorizontalStory";
-
+import Testimony from "../src/components/Testimony";
 const Home = () => {
 //   useEffect(() => {
 //   const lenis = new Lenis({
@@ -44,10 +42,14 @@ const Home = () => {
 //     lenis.destroy();
 //   };
 // }, []);
-
+  const lenis = useLenis((lenis) => {
+    // called every scroll
+    console.log(lenis)
+  })
 
   return (
     <>
+      <ReactLenis root />
       {/* Hero Section */}
       <div className="hero-container">
         <video className="hero-video" autoPlay muted loop playsInline>
@@ -80,7 +82,8 @@ const Home = () => {
       <HorizontalStory />
       {/* Services Section */}
       <ServicesSection />
-
+      {/* Testimony Section */}      
+      <Testimony />
     </>
   );
 };
