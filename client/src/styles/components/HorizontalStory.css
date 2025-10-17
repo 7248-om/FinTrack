@@ -1,47 +1,46 @@
 .horizontal-section {
   position: relative;
   width: 100%;
-  background: #000;
   overflow: hidden;
 }
 
 .horizontal-inner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100vh;
   display: flex;
-  transition: transform 0.1s linear;
-  will-change: transform;
+  position: relative;
+  width: max-content;
+  height: 100vh;
+  transition: transform 0.1s ease-out;
 }
 
-/* sticky states */
+.panel {
+  flex: 0 0 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 5vw;
+  font-weight: bold;
+  color: white;
+  padding-left: 5vw;
+}
+
+.panel-1 { background: #111; }
+.panel-2 { background: #222; }
+.panel-3 { background: #333; }
+.panel-4 { background: #444; }
+
+/* When the section is fixed */
 .horizontal-section.is-fixed .horizontal-inner {
   position: fixed;
   top: 0;
   left: 0;
 }
 
+/* When the scroll finishes (4th panel visible fully) */
 .horizontal-section.is-bottom .horizontal-inner {
   position: absolute;
+  top: auto;
   bottom: 0;
-  right: 0;
-  left: auto;
+  left: 0;
+  transform: translateX(-calc(100vw * 3));
 }
-
-/* panels */
-.panel {
-  flex: 0 0 100vw;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 4rem;
-  font-weight: bold;
-}
-
-.panel-1 { background: #111827; }
-.panel-2 { background: #1f2937; }
-.panel-3 { background: #374151; }
-.panel-4 { background: #4b5563; }

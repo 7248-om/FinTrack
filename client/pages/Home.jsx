@@ -76,11 +76,11 @@ const Home = () => {
         <Navbar />
       </div>
 
+      {/* Horizontal Story Section */}
+      <HorizontalStory />
       {/* Services Section */}
       <ServicesSection />
 
-      {/* Horizontal Story Section */}
-      <HorizontalStory />
     </>
   );
 };
