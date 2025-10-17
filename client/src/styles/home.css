@@ -21,6 +21,11 @@
 
 /* Services now naturally come below the hero */
 
+/* Minor continuity between sections */
+section, .hs-wrapper {
+  background-clip: padding-box;
+}
+
 /* Video Overlay */
 .hero-overlay {
   position: absolute;

@@ -1,38 +1,50 @@
-import React, { useEffect } from "react";
-import Lenis from "@studio-freight/lenis";
-import gsap from "gsap";
-import {ScrollTrigger} from 'gsap/ScrollTrigger'
+import React from "react";
+// import Lenis from "@studio-freight/lenis";
+// import gsap from "gsap";
+// import { ScrollTrigger } from "gsap/ScrollTrigger";
 import coverVideo from "../src/assets/covervideo.mp4";
 import Navbar from "../src/components/Navbar";
 import TextEffect from "../src/components/texteffect";
 import ServicesSection from "../src/components/ServicesSection";
+import HorizontalStory from "../src/components/HorizontalStory";
 
 const Home = () => {
-  useEffect(() => {
-    // Initialize Lenis
-    const lenis = new Lenis({
-      duration: 1.2,   // smooth scroll duration
-      smooth: true,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
+//   useEffect(() => {
+//   const lenis = new Lenis({
+//     duration: 1.2,
+//     smooth: true,
+//     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+//   });
 
-    // Sync ScrollTrigger with Lenis
-    lenis.on("scroll", ScrollTrigger.update);
+//   // Tell ScrollTrigger how to handle Lenis
+//   ScrollTrigger.scrollerProxy(document.body, {
+//     scrollTop(value) {
+//       return arguments.length ? lenis.scrollTo(value) : lenis.scroll.instance.scroll;
+//     },
+//     getBoundingClientRect() {
+//       return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+//     },
+//   });
 
-    // Use gsap ticker to run Lenis RAF
-    const tick = (time) => {
-      lenis.raf(time * 1000); // gsap's time is in seconds
-    };
+//   // Sync
+//   lenis.on("scroll", ScrollTrigger.update);
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+//   // GSAP ticker
+//   const tick = (time) => {
+//     lenis.raf(time * 1000);
+//   };
+//   gsap.ticker.add(tick);
+//   gsap.ticker.lagSmoothing(0);
 
-    // Cleanup on unmount
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
-  }, []);
+//   // Refresh ScrollTrigger after setup
+//   ScrollTrigger.refresh();
+
+//   return () => {
+//     gsap.ticker.remove(tick);
+//     lenis.destroy();
+//   };
+// }, []);
+
 
   return (
     <>
@@ -66,6 +78,9 @@ const Home = () => {
 
       {/* Services Section */}
       <ServicesSection />
+
+      {/* Horizontal Story Section */}
+      <HorizontalStory />
     </>
   );
 };
