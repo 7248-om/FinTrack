@@ -260,6 +260,12 @@ export const validatePagination = [
   handleValidationErrors
 ];
 
+// Generic :id param validator
+export const validateIdParam = [
+  param('id').custom(isValidObjectId).withMessage('Valid ID is required'),
+  handleValidationErrors
+];
+
 export const validateTransactionQuery = [
   query('startDate')
     .optional()

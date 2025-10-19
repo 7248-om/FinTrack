@@ -5,6 +5,7 @@ import Category from '../models/Category.js';
 import Wallet from '../models/Wallet.js';
 import AIInsight from '../models/AIInsight.js';
 import { catchAsync } from '../middleware/errorHandler.js';
+import * as cache from '../utils/cache.js';
 
 // @desc    Get dashboard overview
 // @route   GET /api/reports/dashboard
@@ -15,6 +16,12 @@ export const getDashboard = catchAsync(async (req, res, next) => {
   const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   const startOfLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const endOfLastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+
+  const cacheKey = `reports:${req.user._id}:dashboard:${now.getFullYear()}-${now.getMonth()+1}`;
+  const cached = await cache.get(cacheKey);
+  if (cached) {
+    return res.json({ success: true, data: cached });
+  }
 
   // Get wallet balance
   const wallet = await Wallet.findOne({ user: userId });
@@ -111,22 +118,23 @@ export const getDashboard = catchAsync(async (req, res, next) => {
   const incomeChange = lastIncome ? ((currentIncome - lastIncome) / lastIncome) * 100 : 0;
   const expenseChange = lastExpense ? ((currentExpense - lastExpense) / lastExpense) * 100 : 0;
 
-  res.json({
-    success: true,
-    data: {
-      summary: {
-        balance: wallet?.balance || 0,
-        currentMonthIncome: currentIncome,
-        currentMonthExpense: currentExpense,
-        netIncome: currentIncome - currentExpense,
-        incomeChange,
-        expenseChange
-      },
-      budgets: activeBudgets,
-      recentTransactions,
-      topSpendingCategories: topCategories
-    }
-  });
+  const payload = {
+    summary: {
+      balance: wallet?.balance || 0,
+      currentMonthIncome: currentIncome,
+      currentMonthExpense: currentExpense,
+      netIncome: currentIncome - currentExpense,
+      incomeChange,
+      expenseChange
+    },
+    budgets: activeBudgets,
+    recentTransactions,
+    topSpendingCategories: topCategories
+  };
+
+  await cache.set(cacheKey, payload, 300);
+
+  res.json({ success: true, data: payload });
 });
 
 // @desc    Get spending analysis
@@ -139,6 +147,12 @@ export const getSpendingAnalysis = catchAsync(async (req, res, next) => {
   } = req.query;
 
   const userId = new mongoose.Types.ObjectId(req.user._id);
+
+  const cacheKey = `reports:${req.user._id}:spending:${new Date(startDate).toISOString().slice(0,10)}:${new Date(endDate).toISOString().slice(0,10)}`;
+  const cached = await cache.get(cacheKey);
+  if (cached) {
+    return res.json({ success: true, data: cached });
+  }
 
   // Category-wise spending
   const categorySpending = await Transaction.aggregate([
@@ -207,14 +221,9 @@ export const getSpendingAnalysis = catchAsync(async (req, res, next) => {
     }
   ]);
 
-  res.json({
-    success: true,
-    data: {
-      categorySpending,
-      dailyTrend,
-      period: { startDate, endDate }
-    }
-  });
+  const payload = { categorySpending, dailyTrend, period: { startDate, endDate } };
+  await cache.set(cacheKey, payload, 300);
+  res.json({ success: true, data: payload });
 });
 
 // @desc    Get AI insights
@@ -240,6 +249,12 @@ export const getFinancialSummary = catchAsync(async (req, res, next) => {
   const userId = new mongoose.Types.ObjectId(req.user._id);
   const now = new Date();
   const startOfYear = new Date(now.getFullYear(), 0, 1);
+
+  const cacheKey = `reports:${req.user._id}:summary:${now.getFullYear()}`;
+  const cached = await cache.get(cacheKey);
+  if (cached) {
+    return res.json({ success: true, data: cached });
+  }
   
   // Yearly summary
   const yearlySummary = await Transaction.aggregate([
@@ -302,16 +317,15 @@ export const getFinancialSummary = catchAsync(async (req, res, next) => {
   const yearlyIncome = yearlySummary.find(s => s._id === 'income')?.total || 0;
   const yearlyExpense = yearlySummary.find(s => s._id === 'expense')?.total || 0;
 
-  res.json({
-    success: true,
-    data: {
-      yearly: {
-        income: yearlyIncome,
-        expense: yearlyExpense,
-        savings: yearlyIncome - yearlyExpense,
-        transactionCount: yearlySummary.reduce((acc, s) => acc + s.count, 0)
-      },
-      monthlyBreakdown
-    }
-  });
+  const payload = {
+    yearly: {
+      income: yearlyIncome,
+      expense: yearlyExpense,
+      savings: yearlyIncome - yearlyExpense,
+      transactionCount: yearlySummary.reduce((acc, s) => acc + s.count, 0)
+    },
+    monthlyBreakdown
+  };
+  await cache.set(cacheKey, payload, 300);
+  res.json({ success: true, data: payload });
 });

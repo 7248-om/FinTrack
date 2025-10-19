@@ -1,10 +1,8 @@
 import mongoose from 'mongoose';
 import Transaction from '../models/Transaction.js';
-import Category from '../models/Category.js';
-import Budget from '../models/Budget.js';
-import Wallet from '../models/Wallet.js';
 import { catchAsync } from '../middleware/errorHandler.js';
 import { NotFoundError, ValidationError } from '../middleware/errorHandler.js';
+import * as transactionService from '../services/transactionService.js';
 
 // @desc    Get all transactions for user
 // @route   GET /api/transactions
@@ -116,99 +114,11 @@ export const getTransaction = catchAsync(async (req, res, next) => {
 // @route   POST /api/transactions
 // @access  Private
 export const createTransaction = catchAsync(async (req, res, next) => {
-  const {
-    amount,
-    description,
-    type,
-    category,
-    date = new Date(),
-    paymentMethod = 'cash',
-    notes,
-    tags,
-    location,
-    receiver
-  } = req.body;
-
-  // Verify category exists and belongs to user or is default
-  const categoryDoc = await Category.findOne({
-    _id: category,
-    $or: [
-      { user: req.user._id },
-      { isDefault: true }
-    ],
-    isActive: true
-  });
-
-  if (!categoryDoc) {
-    return next(new ValidationError('Invalid category'));
-  }
-
-  // Get user's wallet
-  const wallet = await Wallet.findOne({ user: req.user._id });
-  if (!wallet) {
-    return next(new NotFoundError('User wallet not found'));
-  }
-
-  // Create transaction
-  const transaction = await Transaction.create({
-    user: req.user._id,
-    wallet: wallet._id,
-    amount,
-    description,
-    type,
-    category,
-    date,
-    paymentMethod,
-    notes,
-    tags,
-    location,
-    receiver
-  });
-
-  // Update wallet balance
-  if (type === 'income') {
-    wallet.balance += amount;
-  } else if (type === 'expense') {
-    wallet.balance -= amount;
-  }
-  
-  await wallet.save();
-
-  // Update affected budgets for expenses
-  if (type === 'expense') {
-    const affectedBudgets = await Budget.find({
-      user: req.user._id,
-      category,
-      isActive: true,
-      startDate: { $lte: date },
-      endDate: { $gte: date }
-    });
-
-    if (affectedBudgets.length > 0) {
-      // Update transaction with budget impact
-      transaction.budgetImpact = {
-        affected: true,
-        budgets: affectedBudgets.map(b => b._id)
-      };
-      await transaction.save();
-
-      // Update budget spent amounts
-      for (const budget of affectedBudgets) {
-        await budget.updateSpent();
-      }
-    }
-  }
-
-  // Populate the created transaction
-  const populatedTransaction = await Transaction.findById(transaction._id)
-    .populate('category', 'name icon color type');
-
+  const tx = await transactionService.createTransaction(req.user._id, req.body);
   res.status(201).json({
     success: true,
     message: 'Transaction created successfully',
-    data: {
-      transaction: populatedTransaction
-    }
+    data: { transaction: tx }
   });
 });
 
@@ -216,83 +126,11 @@ export const createTransaction = catchAsync(async (req, res, next) => {
 // @route   PUT /api/transactions/:id
 // @access  Private
 export const updateTransaction = catchAsync(async (req, res, next) => {
-  const transaction = await Transaction.findOne({
-    _id: req.params.id,
-    user: req.user._id
-  });
-
-  if (!transaction) {
-    return next(new NotFoundError('Transaction not found'));
-  }
-
-  // Store original values for wallet balance adjustment
-  const originalAmount = transaction.amount;
-  const originalType = transaction.type;
-
-  // Update allowed fields
-  const allowedFields = [
-    'amount', 'description', 'type', 'category', 'date', 
-    'paymentMethod', 'notes', 'tags', 'location'
-  ];
-
-  allowedFields.forEach(field => {
-    if (req.body[field] !== undefined) {
-      transaction[field] = req.body[field];
-    }
-  });
-
-  // Add to audit trail
-  transaction.lastModified = {
-    by: req.user._id,
-    at: new Date(),
-    reason: 'User update'
-  };
-
-  await transaction.save();
-
-  // Update wallet balance based on the change
-  const wallet = await Wallet.findOne({ user: req.user._id });
-  
-  // Reverse original transaction effect
-  if (originalType === 'income') {
-    wallet.balance -= originalAmount;
-  } else if (originalType === 'expense') {
-    wallet.balance += originalAmount;
-  }
-
-  // Apply new transaction effect
-  if (transaction.type === 'income') {
-    wallet.balance += transaction.amount;
-  } else if (transaction.type === 'expense') {
-    wallet.balance -= transaction.amount;
-  }
-
-  await wallet.save();
-
-  // Update affected budgets if expense
-  if (transaction.type === 'expense') {
-    const affectedBudgets = await Budget.find({
-      user: req.user._id,
-      category: transaction.category,
-      isActive: true,
-      startDate: { $lte: transaction.date },
-      endDate: { $gte: transaction.date }
-    });
-
-    for (const budget of affectedBudgets) {
-      await budget.updateSpent();
-    }
-  }
-
-  const updatedTransaction = await Transaction.findById(transaction._id)
-    .populate('category', 'name icon color type');
-
+  const tx = await transactionService.updateTransaction(req.user._id, req.params.id, req.body);
   res.json({
     success: true,
     message: 'Transaction updated successfully',
-    data: {
-      transaction: updatedTransaction
-    }
+    data: { transaction: tx }
   });
 });
 
@@ -300,39 +138,7 @@ export const updateTransaction = catchAsync(async (req, res, next) => {
 // @route   DELETE /api/transactions/:id
 // @access  Private
 export const deleteTransaction = catchAsync(async (req, res, next) => {
-  const transaction = await Transaction.findOne({
-    _id: req.params.id,
-    user: req.user._id
-  });
-
-  if (!transaction) {
-    return next(new NotFoundError('Transaction not found'));
-  }
-
-  // Update wallet balance by reversing the transaction
-  const wallet = await Wallet.findOne({ user: req.user._id });
-  
-  if (transaction.type === 'income') {
-    wallet.balance -= transaction.amount;
-  } else if (transaction.type === 'expense') {
-    wallet.balance += transaction.amount;
-  }
-  
-  await wallet.save();
-
-  // Update affected budgets
-  if (transaction.budgetImpact.affected) {
-    const affectedBudgets = await Budget.find({
-      _id: { $in: transaction.budgetImpact.budgets }
-    });
-
-    for (const budget of affectedBudgets) {
-      await budget.updateSpent();
-    }
-  }
-
-  await Transaction.findByIdAndDelete(req.params.id);
-
+  await transactionService.deleteTransaction(req.user._id, req.params.id);
   res.json({
     success: true,
     message: 'Transaction deleted successfully'

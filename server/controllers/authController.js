@@ -49,7 +49,7 @@ export const register = catchAsync(async (req, res, next) => {
     expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax'
+    sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax'
   };
 
   res.cookie('token', token, cookieOptions);
@@ -113,7 +113,7 @@ export const login = catchAsync(async (req, res, next) => {
     expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax'
+    sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax'
   };
 
   res.cookie('token', token, cookieOptions);
@@ -436,7 +436,7 @@ export const demoLogin = catchAsync(async (req, res, next) => {
       expires: new Date(Date.now() + 2 * 60 * 60 * 1000), // 2 hours
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax'
+      sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax'
     };
     
     res.cookie('demo_token', token, cookieOptions);

@@ -1,4 +1,5 @@
 import express from 'express';
+import rateLimit from 'express-rate-limit';
 import {
   register,
   login,
@@ -30,15 +31,33 @@ import {
   checkDemoExpiration,
   validateDemoUser 
 } from '../middleware/demo.js';
+import { rateLimitHandler } from '../middleware/errorHandler.js';
 
 const router = express.Router();
 
+// Rate limiters for sensitive auth endpoints
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: rateLimitHandler,
+});
+
+const forgotPasswordLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: rateLimitHandler,
+});
+
 // Public routes
 router.post('/register', validateRegister, register);
-router.post('/login', validateLogin, login);
+router.post('/login', loginLimiter, validateLogin, login);
 router.post('/demo-login', demoLogin);
 router.get('/demo-info', getDemoInfo);
-router.post('/forgot-password', validateForgotPassword, forgotPassword);
+router.post('/forgot-password', forgotPasswordLimiter, validateForgotPassword, forgotPassword);
 router.put('/reset-password/:token', validateResetPassword, resetPassword);
 router.get('/verify-email/:token', verifyEmail);
 

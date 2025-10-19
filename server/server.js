@@ -114,6 +114,10 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('combined'));
 }
 
+// Attach request ID and structured logging
+import requestLogger from './middleware/requestLogger.js';
+app.use(requestLogger);
+
 // Production logging
 if (process.env.NODE_ENV === 'production') {
   app.use(morgan('combined', {

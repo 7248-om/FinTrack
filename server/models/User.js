@@ -138,6 +138,12 @@ userSchema.index({ email: 1 });
 userSchema.index({ createdAt: -1 });
 userSchema.index({ role: 1 });
 
+// TTL backstop for demo users: delete doc ~24h after expiry (cron handles cleanup earlier)
+userSchema.index(
+  { demoExpiresAt: 1 },
+  { expireAfterSeconds: 60 * 60 * 24, partialFilterExpression: { isDemo: true, demoExpiresAt: { $type: 'date' } } }
+);
+
 // Virtual for account lock status
 userSchema.virtual('isLocked').get(function() {
   return !!(this.lockUntil && this.lockUntil > Date.now());

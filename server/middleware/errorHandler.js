@@ -184,11 +184,33 @@ export const handleDBError = (err) => {
   process.exit(1);
 };
 
+import mongoose from 'mongoose';
+import taskScheduler from '../utils/taskScheduler.js';
+
 // Graceful shutdown handler
 export const gracefulShutdown = (server) => {
-  return (signal) => {
+  return async (signal) => {
     console.log(`\n${signal} received. Shutting down gracefully...`);
-    
+
+    // Stop cron tasks
+    try {
+      taskScheduler.stop();
+      console.log('🛑 Task scheduler stopped');
+    } catch (e) {
+      console.error('Error stopping scheduler:', e.message);
+    }
+
+    // Close Mongo connection
+    try {
+      if (mongoose.connection.readyState !== 0) {
+        await mongoose.connection.close();
+        console.log('🔌 MongoDB connection closed');
+      }
+    } catch (e) {
+      console.error('Error closing MongoDB connection:', e.message);
+    }
+
+    // Close HTTP server
     server.close(() => {
       console.log('💥 Process terminated!');
       process.exit(0);

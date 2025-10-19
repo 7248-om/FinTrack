@@ -6,7 +6,7 @@ import {
   updateCategory,
   deleteCategory
 } from '../controllers/categoryController.js';
-import { validateCategory } from '../middleware/validation.js';
+import { validateCategory, validateIdParam } from '../middleware/validation.js';
 import { protect } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -19,8 +19,8 @@ router.route('/')
   .post(validateCategory, createCategory);
 
 router.route('/:id')
-  .get(getCategory)
-  .put(validateCategory, updateCategory)
-  .delete(deleteCategory);
+  .get(validateIdParam, getCategory)
+  .put(validateIdParam, validateCategory, updateCategory)
+  .delete(validateIdParam, deleteCategory);
 
 export default router;

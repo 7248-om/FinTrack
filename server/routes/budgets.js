@@ -8,7 +8,7 @@ import {
   getActiveBudgets,
   updateBudgetSpent
 } from '../controllers/budgetController.js';
-import { validateBudget } from '../middleware/validation.js';
+import { validateBudget, validateIdParam } from '../middleware/validation.js';
 import { protect } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -23,9 +23,9 @@ router.route('/')
   .post(validateBudget, createBudget);
 
 router.route('/:id')
-  .get(getBudget)
-  .put(validateBudget, updateBudget)
-  .delete(deleteBudget);
+  .get(validateIdParam, getBudget)
+  .put(validateIdParam, validateBudget, updateBudget)
+  .delete(validateIdParam, deleteBudget);
 
 router.post('/:id/update-spent', updateBudgetSpent);
 

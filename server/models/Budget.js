@@ -105,6 +105,7 @@ const budgetSchema = new mongoose.Schema({
 // Indexes for better performance
 budgetSchema.index({ user: 1, category: 1 });
 budgetSchema.index({ user: 1, startDate: 1, endDate: 1 });
+budgetSchema.index({ user: 1, endDate: 1 });
 budgetSchema.index({ endDate: 1 });
 budgetSchema.index({ isActive: 1 });
 
@@ -156,10 +157,10 @@ budgetSchema.statics.getBudgetsNeedingAlerts = function() {
   }).populate('user category');
 };
 
-// Instance method to update spent amount
-budgetSchema.methods.updateSpent = async function() {
+// Instance method to update spent amount (supports optional session)
+budgetSchema.methods.updateSpent = async function(session = null) {
   const Transaction = mongoose.model('Transaction');
-  const totalSpent = await Transaction.aggregate([
+  const pipeline = [
     {
       $match: {
         user: this.user,
@@ -178,10 +179,14 @@ budgetSchema.methods.updateSpent = async function() {
         total: { $sum: '$amount' }
       }
     }
-  ]);
+  ];
+  
+  const agg = Transaction.aggregate(pipeline);
+  if (session) agg.session(session);
+  const totalSpent = await agg;
   
   this.spent = totalSpent.length > 0 ? totalSpent[0].total : 0;
-  return this.save();
+  return this.save({ session });
 };
 
 // Instance method to check if alert should be sent

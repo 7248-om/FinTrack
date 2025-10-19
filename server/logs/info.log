@@ -1,0 +1,2 @@
+{"durationMs":2,"ip":"::1","level":"info","message":"HTTP Request","method":"GET","requestId":"be6ecf77-be59-43d0-a66f-c90acf96208d","service":"fintrack-api","status":200,"timestamp":"2025-10-18T06:07:54.736Z","url":"/api/health","userAgent":"curl/8.7.1"}
+{"durationMs":0,"ip":"::1","level":"info","message":"HTTP Request","method":"GET","requestId":"c04da100-eb04-48a4-82d6-d7540673621c","service":"fintrack-api","status":200,"timestamp":"2025-10-18T06:07:54.742Z","url":"/","userAgent":"curl/8.7.1"}
