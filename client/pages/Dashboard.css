@@ -1,0 +1,48 @@
+.dashboard {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  background-color: black;
+  z-index: -1;
+}
+
+.img-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  perspective: 2200px;
+  /* transform-style:preserve-3d ; */
+}
+
+.image {
+  height: 100%;
+  transform-origin: center;
+  /* filter: invert(1); flip black ↔ white */
+  -webkit-mask-image: url("../src/assets/Omask.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  /* -webkit-mask-size: contain; */
+  /* mask-type: alpha; */
+}
+
+
+h1 {
+  color: white;
+  font-size: 170px;
+  font-weight: 700;
+  line-height: 110px;
+  -webkit-text-fill-color: white;
+  -webkit-text-stroke-color: white;
+  -webkit-text-stroke-width: 1px;
+}
+
+.text-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 5;
+}

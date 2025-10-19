@@ -1,11 +1,12 @@
 import React from "react";
-import { ReactLenis, useLenis } from 'lenis/react'
-import coverVideo from "../src/assets/covervideo.mp4";
-import Navbar from "../src/components/Navbar";
-import TextEffect from "../src/components/texteffect";
-import ServicesSection from "../src/components/ServicesSection";
-import HorizontalStory from "../src/components/HorizontalStory";
-import Testimony from "../src/components/Testimony";
+// import { ReactLenis, useLenis } from 'lenis/react'
+// import coverVideo from "../src/assets/covervideo.mp4";
+// import Navbar from "../src/components/Navbar";
+// import TextEffect from "../src/components/texteffect";
+// import ServicesSection from "../src/components/ServicesSection";
+// import HorizontalStory from "../src/components/HorizontalStory";
+// import Testimony from "../src/components/Testimony";
+import Dashboard from "./Dashboard.jsx";
 const Home = () => {
 //   useEffect(() => {
 //   const lenis = new Lenis({
@@ -42,48 +43,15 @@ const Home = () => {
 //     lenis.destroy();
 //   };
 // }, []);
-  const lenis = useLenis((lenis) => {
-    // called every scroll
-    console.log(lenis)
-  })
+  // const lenis = useLenis((lenis) => {
+  //   // called every scroll
+  //   console.log(lenis)
+  // })
 
   return (
     <>
-      <ReactLenis root />
-      {/* Hero Section */}
-      <div className="hero-container">
-        <video className="hero-video" autoPlay muted loop playsInline>
-          <source src={coverVideo} type="video/mp4" />
-        </video>
 
-        <div className="hero-overlay"></div>
-
-        <div className="brand-name">quantora.</div>
-
-        <div className="auth-buttons">
-          <button className="auth-btn">
-            <span>Login</span>
-          </button>
-          <button className="auth-btn">
-            <span>Sign Up</span>
-          </button>
-        </div>
-
-        <TextEffect>
-          <div className="hero-text">
-            One app <span className="subtitle">for all needs</span>
-          </div>
-        </TextEffect>
-
-        <Navbar />
-      </div>
-
-      {/* Horizontal Story Section */}
-      <HorizontalStory />
-      {/* Services Section */}
-      <ServicesSection />
-      {/* Testimony Section */}      
-      <Testimony />
+      <Dashboard />
     </>
   );
 };
