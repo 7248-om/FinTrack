@@ -1,55 +1,14 @@
-import React, { useLayoutEffect, useRef } from "react";
-import bg from "../src/assets/background.png";
-import "./Dashboard.css";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
+import Navbar from "../src/components/Navbar";
+import DashboardHero from "../src/components/DashboardHero";
 
-gsap.registerPlugin(ScrollTrigger);
-
-function Dashboard() {
-  const bg1 = useRef(null);
-  const img_container = useRef(null);
-  const img = useRef(null);
-  const text1 = useRef(null);
-
-  useLayoutEffect(() => {
-    let ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: bg1.current,
-        pin: bg1.current,
-        pinSpacing: false,
-        start: "top top",
-        end: "bottom bottom",
-      });
-
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: img_container.current,
-            pin: img_container.current,
-            scrub: 1,
-            start: "top top",
-            // end: "+=2000",
-          },
-        })
-        .to(img.current, { transform:"translateZ(2200px)" }, 0)
-        .to(text1.current, { y: -800 }, 0.05,"<");
-    });
-
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <div>
-      <div ref={bg1} className="dashboard"></div>
-      <div ref={img_container} className="img-container">
-        <img ref={img} className="image" src={bg} alt="background" />
-        <div className="text-container">
-          <h1 ref={text1}><span>Dashboard.</span></h1>
+const Dashboard = () => {
+    return (
+        <div>
+            <DashboardHero/>
+            <Navbar/>
         </div>
-      </div>
-    </div>
-  );
-}
+    );
+};
 
 export default Dashboard;

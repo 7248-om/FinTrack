@@ -1,13 +1,16 @@
-import { useState } from 'react'
-import './App.css'
-import Home from '../pages/Home'
-// import './index.css'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "../pages/Home";
+import DashboardPage from "../pages/Dashboard";
 
 function App() {
   return (
-    <>
-      <Home />
-    </>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>
+    </Router>
+  );
 }
-export default App
+
+export default App;

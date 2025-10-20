@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import "../styles/components/navbar.css";
+import { Link } from "react-router-dom";
+// import "../styles/components/navbar.css";
 
 const Navbar = () => {
   const [isCompanyHovered, setIsCompanyHovered] = useState(false);
@@ -10,7 +11,7 @@ const Navbar = () => {
     <nav className="bottom-navbar">
       <div className="navbar-container">
         {/* Home Icon */}
-        <div className="nav-item">
+        <Link to="/" className="nav-item" aria-label="Home">
           <svg
             className="home-icon"
             width="32"
@@ -34,7 +35,7 @@ const Navbar = () => {
               strokeLinejoin="round"
             />
           </svg>
-        </div>
+        </Link>
 
         {/* Personal Dropdown */}
         <div
@@ -42,7 +43,7 @@ const Navbar = () => {
           onMouseEnter={() => setIsPersonalHovered(true)}
           onMouseLeave={() => setIsPersonalHovered(false)}
         >
-          <span>Personal</span>
+          <Link to="/dashboard" className="business-link">Personal</Link>
           <svg
             className={`dropdown-arrow ${isPersonalHovered ? "rotated" : ""}`}
             viewBox="0 0 24 24"
@@ -92,7 +93,7 @@ const Navbar = () => {
           <div
             className={`dropdown-full ${isBusinessHovered ? "visible" : ""}`}
           >
-            <a href="#" className="dropdown-item">Dashboard</a>
+            <Link to="/dashboard" className="dropdown-item">Dashboard</Link>
             <a href="#" className="dropdown-item">Team</a>
             <a href="#" className="dropdown-item">Reports</a>
           </div>

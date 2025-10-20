@@ -20,7 +20,7 @@
   height: 100%;
   transform-origin: center;
   /* filter: invert(1); flip black ↔ white */
-  -webkit-mask-image: url("../src/assets/Omask.png");
+  -webkit-mask-image: url("../../assets/Omask.png");
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
   /* -webkit-mask-size: contain; */
@@ -28,12 +28,21 @@
 }
 
 
-h1 {
+.text-container h1 {
   color: white;
   font-size: 170px;
   font-weight: 700;
   line-height: 110px;
   -webkit-text-fill-color: white;
+  -webkit-text-stroke-color: white;
+  -webkit-text-stroke-width: 1px;
+}
+.text-container span{
+  color: white;
+  font-size: 170px;
+  font-weight: 700;
+  line-height: 110px;
+  -webkit-text-fill-color: transparent;
   -webkit-text-stroke-color: white;
   -webkit-text-stroke-width: 1px;
 }
