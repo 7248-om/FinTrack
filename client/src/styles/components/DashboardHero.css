@@ -1,57 +1,53 @@
-.dashboard {
-  position: absolute;
+.dashboard-hero-wrapper {
+  position: relative;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
+  z-index: 1; /* Sits at the bottom */
+}
+
+.dashboard-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background-color: black;
   z-index: -1;
 }
 
-.img-container {
+.hero-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  width: 100vw;
-  perspective: 2200px;
-  /* transform-style:preserve-3d ; */
+  perspective: 1000px;
 }
 
-.image {
+.hero-image {
+  position: absolute;
+  width: 100%;
   height: 100%;
-  transform-origin: center;
-  /* filter: invert(1); flip black ↔ white */
+  object-fit: cover;
+  /* Use the mask from your original file if desired, or plain image */
   -webkit-mask-image: url("../../assets/Omask.png");
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  /* -webkit-mask-size: contain; */
-  /* mask-type: alpha; */
+  opacity: 0.8;
 }
 
-
-.text-container h1 {
-  color: white;
-  font-size: 170px;
+.hero-text-container h1 {
+  font-size: 15vw; /* Responsive huge text */
   font-weight: 700;
-  line-height: 110px;
-  -webkit-text-fill-color: white;
-  -webkit-text-stroke-color: white;
-  -webkit-text-stroke-width: 1px;
+  color: white;
+  line-height: 1;
+  text-align: center;
+  z-index: 10;
 }
-.text-container span{
-  color: white;
-  font-size: 170px;
-  font-weight: 700;
-  line-height: 110px;
+
+.hero-text-container span {
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke-color: white;
-  -webkit-text-stroke-width: 1px;
-}
-
-.text-container {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  z-index: 5;
+  -webkit-text-stroke: 2px white;
 }

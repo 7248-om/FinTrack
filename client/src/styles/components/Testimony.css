@@ -39,6 +39,10 @@ section{
     align-items: center;
     justify-content: center;
     will-change: transform;
+  /* Forces GPU acceleration in Safari */
+  transform: translate3d(0, 0, 0); 
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 .sticky-header h1{
     margin: 0;
@@ -59,6 +63,14 @@ section{
     padding: 0.5em;
     will-change: transform;
     z-index: 2;
+    will-change: transform, opacity;
+  /* Forces GPU acceleration in Safari */
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  
+  /* Ensure smooth borders in Safari */
+  -webkit-font-smoothing: antialiased;
 }
 
 .card .card-img{

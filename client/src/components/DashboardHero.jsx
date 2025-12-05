@@ -6,45 +6,45 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 function DashboardHero() {
-  const bg1 = useRef(null);
-  const img_container = useRef(null);
-  const img = useRef(null);
-  const text1 = useRef(null);
+  const containerRef = useRef(null);
+  const imgRef = useRef(null);
+  const textRef = useRef(null);
 
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
+      // 1. Pin the entire container so it stays valid while content scrolls over
+      // We don't use pinSpacing here because we want the next section to slide UP
       ScrollTrigger.create({
-        trigger: bg1.current,
-        pin: bg1.current,
-        pinSpacing: false,
+        trigger: containerRef.current,
         start: "top top",
-        end: "bottom bottom",
+        end: "bottom top",
+        pin: true,
+        pinSpacing: false, 
       });
 
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: img_container.current,
-            pin: img_container.current,
-            scrub: 1,
-            start: "top top",
-            // end: "+=2000",
-          },
-        })
-        .to(img.current, { transform:"translateZ(2200px)" }, 0)
-        .to(text1.current, { y: -800 }, 0.05,"<");
-    });
+      // 2. Parallax effects inside the pinned container
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: document.body, // Linked to global scroll
+          start: "top top",
+          end: "100vh top",
+          scrub: true,
+        }
+      })
+      .to(imgRef.current, { scale: 0.8, opacity: 0.5 }, 0) // Fade out image slightly
+      .to(textRef.current, { y: -200, opacity: 0 }, 0); // Move text up
+    }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <div>
-      <div ref={bg1} className="dashboard"></div>
-      <div ref={img_container} className="img-container">
-        <img ref={img} className="image" src={bg} alt="background" />
-        <div className="text-container">
-          <h1 ref={text1}>Dash<span>board.</span></h1>
+    <div ref={containerRef} className="dashboard-hero-wrapper">
+      <div className="dashboard-bg"></div>
+      <div className="hero-content">
+        <img ref={imgRef} className="hero-image" src={bg} alt="background" />
+        <div className="hero-text-container">
+          <h1 ref={textRef}>Dash<span>board.</span></h1>
         </div>
       </div>
     </div>
