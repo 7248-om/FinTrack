@@ -25,17 +25,17 @@ const HomeHero = () => {
         <div className="brand-name">quantora.</div>
 
         <div className="auth-buttons">
-          <button className="auth-btn">
+          <button className="auth-btn" onClick={() => window.location.href = '/login'}>
             <span>Login</span>
           </button>
           <button className="auth-btn">
-            <span>Sign Up</span>
+            <span>Demo</span>
           </button>
         </div>
 
         <TextEffect>
           <div className="hero-text">
-            One app <span className="subtitle">for all needs</span>
+            One app <span className="subtitle">For all needs</span>
           </div>
         </TextEffect>
       </div>
