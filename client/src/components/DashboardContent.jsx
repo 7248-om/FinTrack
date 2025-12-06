@@ -1,7 +1,7 @@
 import React from "react";
 import {
-  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  BarChart, Bar, PieChart, Pie, Cell, LineChart, Line
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
+  PieChart, Pie, Cell, LineChart, Line, CartesianGrid
 } from "recharts";
 import "../styles/components/DashboardContent.css";
 
@@ -17,7 +17,7 @@ const categoryData = [
   { name: "Housing", value: 35 }, { name: "Food", value: 25 },
   { name: "Travel", value: 20 }, { name: "Savings", value: 20 },
 ];
-const COLORS = ["#ffffff", "#888888", "#444444", "#222222"];
+const COLORS = ["#ffffff", "#666666", "#333333", "#111111"];
 
 const investmentData = [
   { name: 'Jan', val: 4000 }, { name: 'Feb', val: 3000 }, { name: 'Mar', val: 5000 },
@@ -35,38 +35,42 @@ const DashboardContent = () => {
       </div>
 
       <div className="bento-grid">
-        {/* Total Balance */}
-        <div className="card large-card balance-card">
-          <div className="card-label">Total Balance</div>
-          <div className="hero-number">$124,500.00</div>
-          <div className="trend positive">▲ 12.5% this month</div>
+        {/* Row 1: Three Equal Cards for alignment */}
+        <div className="card">
+          <div>
+            <div className="card-label">Total Balance</div>
+            <div className="hero-number">₹124,500<span style={{color:'#666', fontSize:'1rem'}}>.00</span></div>
+          </div>
+          <div className="trend">▲ 12.5% this month</div>
         </div>
 
-        {/* Quick Stats */}
-        <div className="card small-card">
+        <div className="card">
           <div className="card-label">Income</div>
-          <div className="stat-number">$8,200</div>
+          <div className="stat-number">₹8,200</div>
         </div>
-        <div className="card small-card">
+        
+        <div className="card">
           <div className="card-label">Expenses</div>
-          <div className="stat-number">$3,400</div>
+          <div className="stat-number">₹3,400</div>
         </div>
 
-        {/* Main Graph */}
-        <div className="card wide-card graph-card">
-          <div className="card-label">Weekly Spending Activity</div>
-          {/* Explicit height container to prevent collapse */}
-          <div style={{ width: '100%', height: '250px' }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={spendData}>
+        {/* Row 2: Wide Graph */}
+        <div className="card wide-card">
+          <div className="card-label">Weekly Activity</div>
+          <div className="graph-wrapper">
+            <ResponsiveContainer width="99%" height="100%">
+              <AreaChart data={spendData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#fff" stopOpacity={0.2}/>
+                    <stop offset="5%" stopColor="#fff" stopOpacity={0.3}/>
                     <stop offset="95%" stopColor="#fff" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <Tooltip contentStyle={{background:'#111', border:'1px solid #333', color:'#fff', borderRadius:'8px'}}/>
-                <Area type="monotone" dataKey="amt" stroke="#fff" fill="url(#grad)" strokeWidth={2} />
+                <Tooltip 
+                  contentStyle={{background:'#000', border:'1px solid #333', borderRadius:'8px', color:'#fff'}}
+                  cursor={{stroke: 'rgba(255,255,255,0.2)'}}
+                />
+                <Area type="monotone" dataKey="amt" stroke="#fff" strokeWidth={2} fill="url(#grad)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -76,134 +80,97 @@ const DashboardContent = () => {
       {/* --- SECTION 2: GOALS & BUDGETS --- */}
       <div className="section-header">
         <h2>Goals & Budgets</h2>
-        <p>Tracking your limits and dreams.</p>
+        <p>Tracking limits and dreams.</p>
       </div>
 
       <div className="bento-grid-2">
-        {/* Budget Breakdown */}
-        <div className="card medium-card">
+        <div className="card">
           <div className="card-label">Monthly Budget</div>
-          <div className="chart-wrapper">
-             <div style={{ width: '100%', height: '200px' }}>
-                <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                    <Pie 
-                        data={categoryData} 
-                        innerRadius={60} 
-                        outerRadius={80} 
-                        dataKey="value" 
-                        stroke="none"
-                        paddingAngle={5}
-                    >
-                        {categoryData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                        ))}
-                    </Pie>
-                    <Tooltip contentStyle={{background:'#111', border:'1px solid #333', borderRadius:'8px'}}/>
-                    </PieChart>
-                </ResponsiveContainer>
-             </div>
-             <div className="donut-center">
-               <span>75%</span>
-               <small>Spent</small>
-             </div>
+          <div style={{ position: 'relative', height: '220px', width: '100%' }}>
+            <ResponsiveContainer width="99%" height="100%">
+                <PieChart>
+                <Pie 
+                    data={categoryData} 
+                    innerRadius={60} 
+                    outerRadius={80} 
+                    dataKey="value" 
+                    paddingAngle={5}
+                >
+                    {categoryData.map((entry, index) => (
+                    <Cell key={`cell-₹{index}`} fill={COLORS[index % COLORS.length]} stroke="none" />
+                    ))}
+                </Pie>
+                <Tooltip contentStyle={{background:'#000', border:'1px solid #333', borderRadius:'8px'}} itemStyle={{color:'#fff'}}/>
+                </PieChart>
+            </ResponsiveContainer>
+            <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', pointerEvents: 'none' }}>
+               <div style={{fontSize: '1.5rem', fontWeight: 'bold'}}>75%</div>
+               <div style={{color: '#666', fontSize: '0.8rem'}}>Used</div>
+            </div>
           </div>
         </div>
 
-        {/* Goals List */}
-        <div className="card medium-card goals-list">
+        <div className="card">
           <div className="card-label">Active Goals</div>
-          <div className="goal-item">
-            <div className="goal-info">
-              <span>Porsche 911</span>
-              <span>$45k / $120k</span>
-            </div>
-            <div className="progress-bar"><div className="fill" style={{width: '35%'}}></div></div>
-          </div>
-          <div className="goal-item">
-            <div className="goal-info">
-              <span>Europe Trip</span>
-              <span>$2k / $5k</span>
-            </div>
-            <div className="progress-bar"><div className="fill" style={{width: '40%'}}></div></div>
-          </div>
-          <div className="goal-item">
-            <div className="goal-info">
-              <span>Emergency Fund</span>
-              <span>$10k / $10k</span>
-            </div>
-            <div className="progress-bar"><div className="fill done" style={{width: '100%'}}></div></div>
-          </div>
-        </div>
-
-        {/* AI Insight */}
-        <div className="card wide-card ai-card">
-          <div className="ai-icon">✦</div>
-          <div className="ai-text">
-            <h3>Smart Insight</h3>
-            <p>Based on your recurring bills, you could save <strong>$120/month</strong> by switching your internet provider.</p>
+          {/* Flex column to distribute space evenly */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', justifyContent: 'center', height: '100%' }}>
+            {[
+                { name: "Porsche 911", current: "45k", target: "120k", pct: "35%" },
+                { name: "Europe Trip", current: "2k", target: "5k", pct: "40%" },
+                { name: "Emergency Fund", current: "10k", target: "10k", pct: "100%", done: true }
+            ].map((g, i) => (
+                <div key={i}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: '#ccc', fontSize: '0.9rem' }}>
+                        <span>{g.name}</span>
+                        <span>{g.current} / {g.target}</span>
+                    </div>
+                    <div style={{ height: '6px', background: '#333', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{ width: g.pct, background: g.done ? '#4ade80' : 'white', height: '100%' }}></div>
+                    </div>
+                </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* --- SECTION 3: INVESTMENTS & MARKETS --- */}
+      {/* --- SECTION 3: INVESTMENTS --- */}
       <div className="section-header">
         <h2>Investments</h2>
-        <p>Portfolio performance & Watchlist.</p>
       </div>
 
       <div className="bento-grid-3">
-        <div className="card tall-card portfolio">
+        <div className="card">
            <div className="card-label">Portfolio Value</div>
-           <div className="big-stat" style={{ fontSize: '2.5rem', fontWeight: 'bold', margin: '10px 0' }}>$42,050</div>
-           <div style={{ width: '100%', height: '150px' }}>
-            <ResponsiveContainer width="100%" height="100%">
+           <div style={{ fontSize: '2.5rem', fontWeight: 'bold', margin: '10px 0' }}>₹42,050</div>
+           <div style={{ flexGrow: 1, width: '100%', minHeight: '180px' }}>
+            <ResponsiveContainer width="99%" height="100%">
                 <LineChart data={investmentData}>
-                <Tooltip contentStyle={{background:'#111', border:'1px solid #333', borderRadius:'8px'}} cursor={{stroke: '#333'}}/>
-                <Line type="monotone" dataKey="val" stroke="#4ade80" strokeWidth={3} dot={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#222" />
+                <Tooltip contentStyle={{background:'#000', border:'1px solid #333', borderRadius:'8px'}} itemStyle={{color:'#fff'}} />
+                <Line type="monotone" dataKey="val" stroke="#4ade80" strokeWidth={3} dot={{r: 4, fill:'#000', stroke:'#4ade80', strokeWidth: 2}} activeDot={{r: 6}} />
                 </LineChart>
             </ResponsiveContainer>
            </div>
-           
-           <div className="holdings" style={{ marginTop: '20px' }}>
-             <div className="holding-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #222' }}>
-                 <span>AAPL</span><span className="green">+1.2%</span>
-             </div>
-             <div className="holding-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #222' }}>
-                 <span>TSLA</span><span style={{color: '#f87171'}}>-0.5%</span>
-             </div>
-             <div className="holding-row" style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0' }}>
-                 <span>BTC</span><span className="green">+4.2%</span>
-             </div>
-           </div>
         </div>
 
-        {/* Recent Transactions Table */}
-        <div className="card wide-tall-card">
+        <div className="card">
           <div className="card-label">Recent Transactions</div>
           <table className="txn-table">
             <thead>
-              <tr>
-                <th>Merchant</th>
-                <th>Category</th>
-                <th>Date</th>
-                <th>Amount</th>
-              </tr>
+              <tr><th>Merchant</th><th>Category</th><th>Amount</th></tr>
             </thead>
             <tbody>
-              <tr><td>Netflix</td><td>Subscription</td><td>Oct 24</td><td>-$15.00</td></tr>
-              <tr><td>Whole Foods</td><td>Groceries</td><td>Oct 23</td><td>-$142.50</td></tr>
-              <tr><td>Shell Station</td><td>Transport</td><td>Oct 22</td><td>-$45.00</td></tr>
-              <tr><td>Salary Deposit</td><td>Income</td><td>Oct 20</td><td className="green">+$4,200.00</td></tr>
-              <tr><td>Spotify</td><td>Subscription</td><td>Oct 19</td><td>-$9.99</td></tr>
-              <tr><td>Uber</td><td>Transport</td><td>Oct 18</td><td>-$24.50</td></tr>
-              <tr><td>Apple Store</td><td>Tech</td><td>Oct 15</td><td>-$1,299.00</td></tr>
+              <tr><td>Netflix</td><td>Sub</td><td>-₹15.00</td></tr>
+              <tr><td>Whole Foods</td><td>Food</td><td>-₹142.50</td></tr>
+              <tr><td>Salary</td><td>Income</td><td className="green">+₹4,200.00</td></tr>
+              <tr><td>Uber</td><td>Ride</td><td>-₹24.50</td></tr>
+              <tr><td>Apple</td><td>Tech</td><td>-₹1,299.00</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-
-      <div className="footer-spacer" style={{ height: '100px' }}></div>
+      
+      <div style={{ height: '100px' }}></div>
     </div>
   );
 };

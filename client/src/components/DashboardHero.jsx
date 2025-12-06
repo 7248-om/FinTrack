@@ -3,48 +3,48 @@ import bg from "../assets/background.png";
 import "../styles/components/DashboardHero.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 gsap.registerPlugin(ScrollTrigger);
 
 function DashboardHero() {
-  const containerRef = useRef(null);
-  const imgRef = useRef(null);
-  const textRef = useRef(null);
+  const wrapper = useRef(null);
+  const img = useRef(null);
+  const text = useRef(null);
 
   useLayoutEffect(() => {
-    let ctx = gsap.context(() => {
-      // 1. Pin the entire container so it stays valid while content scrolls over
-      // We don't use pinSpacing here because we want the next section to slide UP
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top top",
-        end: "bottom top",
-        pin: true,
-        pinSpacing: false, 
+    const ctx = gsap.context(() => {
+      // Create a timeline that is linked to the overall scroll of the page
+      // preventing the "Pinning" gap issue.
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: document.body, // Use body to track overall scroll
+          start: "top top",
+          end: "100vh", // Animate over the first screen height
+          scrub: 1,
+        },
       });
 
-      // 2. Parallax effects inside the pinned container
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: document.body, // Linked to global scroll
-          start: "top top",
-          end: "100vh top",
-          scrub: true,
-        }
-      })
-      .to(imgRef.current, { scale: 0.8, opacity: 0.5 }, 0) // Fade out image slightly
-      .to(textRef.current, { y: -200, opacity: 0 }, 0); // Move text up
-    }, containerRef);
+      tl.to(img.current, { 
+        scale: 1.5, // Simple zoom effect
+        transformOrigin: "center center", 
+        ease: "none" 
+      }, 0)
+      .to(text.current, { 
+        y: -150, 
+        opacity: 0,
+        ease: "power1.in" 
+      }, 0);
+    }, wrapper);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={containerRef} className="dashboard-hero-wrapper">
-      <div className="dashboard-bg"></div>
-      <div className="hero-content">
-        <img ref={imgRef} className="hero-image" src={bg} alt="background" />
-        <div className="hero-text-container">
-          <h1 ref={textRef}>Dash<span>board.</span></h1>
+    <div ref={wrapper} className="hero-wrapper">
+      <div className="img-container">
+        <img ref={img} className="image" src={bg} alt="background" />
+        <div ref={text} className="text-container">
+          <h1>Dash<span>board.</span></h1>
         </div>
       </div>
     </div>

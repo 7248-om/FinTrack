@@ -1,23 +1,17 @@
-.dashboard-hero-wrapper {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  z-index: 1; /* Sits at the bottom */
-}
-
-.dashboard-bg {
-  position: absolute;
+/* DashboardHero.css */
+.hero-wrapper {
+  /* This keeps the hero fixed at the back */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  background-color: black;
-  z-index: -1;
+  height: 100vh;
+  z-index: 0; 
+  overflow: hidden;
+  background-color: #9f3434; /* Fallback color */
 }
 
-.hero-content {
-  position: relative;
+.img-container {
   width: 100%;
   height: 100%;
   display: flex;
@@ -26,28 +20,38 @@
   perspective: 1000px;
 }
 
-.hero-image {
-  position: absolute;
+.image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Use the mask from your original file if desired, or plain image */
+  /* Applying the mask */
   -webkit-mask-image: url("../../assets/Omask.png");
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  opacity: 0.8;
+  -webkit-mask-size: contain; 
+  transform: translateZ(0); /* Hardware acceleration */
 }
 
-.hero-text-container h1 {
-  font-size: 15vw; /* Responsive huge text */
-  font-weight: 700;
-  color: white;
-  line-height: 1;
+.text-container {
+  position: absolute;
+  z-index: 2;
   text-align: center;
-  z-index: 10;
 }
 
-.hero-text-container span {
-  -webkit-text-fill-color: transparent;
+.text-container h1, .text-container span {
+  font-size: 12vw; /* Responsive font size */
+  line-height: 0.9;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.text-container h1 {
+  color: white;
+}
+
+.text-container span {
+  color: transparent;
   -webkit-text-stroke: 2px white;
 }
