@@ -5,66 +5,98 @@ function Login() {
   const [isRightPanelActive, setIsRightPanelActive] = useState(false);
 
   return (
-    // The body style in CSS handles the centering now.
-    // The className condition has been moved to the container div for cleaner logic.
-    <div className={`container ${isRightPanelActive ? "right-panel-active" : ""}`} id="container">
-      
-      {/* Sign Up Container */}
-      <div className="form-container sign-up-container">
-        <form action="#">
-          <h1>Create Account</h1>
-          <div className="social-container">
-            <a href="#" className="social"><i className="fab fa-facebook-f"></i></a>
-            <a href="#" className="social"><i className="fab fa-google-plus-g"></i></a>
-            <a href="#" className="social"><i className="fab fa-linkedin-in"></i></a>
-          </div>
-          <span>or use your email for registration</span>
-          <input type="text" placeholder="Name" />
-          <input type="email" placeholder="Email" />
-          <input type="password" placeholder="Password" />
-          <button>Sign Up</button>
-        </form>
-      </div>
+    <div className="login-wrapper">
+      <div
+        className={`login-card ${isRightPanelActive ? "right-panel-active" : ""}`}
+        id="login-card"
+      >
+        {/* Sign Up Container */}
+        <div className="login-form-container sign-up-container">
+          <form className="login-form" action="#">
+            <h1 className="login-title">Create Account</h1>
+            <div className="login-social-container">
+              <a href="#" className="login-social-icon">
+                <i className="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" className="login-social-icon">
+                <i className="fab fa-google-plus-g"></i>
+              </a>
+              <a href="#" className="login-social-icon">
+                <i className="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+            <span className="login-span">or use your email for registration</span>
+            <input className="login-input" type="text" placeholder="Name" />
+            <input className="login-input" type="email" placeholder="Email" />
+            <input
+              className="login-input"
+              type="password"
+              placeholder="Password"
+            />
+            <button className="login-btn">Sign Up</button>
+          </form>
+        </div>
 
-      {/* Sign In Container */}
-      <div className="form-container sign-in-container">
-        <form action="#">
-          <h1>Sign in</h1>
-          <div className="social-container">
-            <a href="#" className="social"><i className="fab fa-facebook-f"></i></a>
-            <a href="#" className="social"><i className="fab fa-google-plus-g"></i></a>
-            <a href="#" className="social"><i className="fab fa-linkedin-in"></i></a>
-          </div>
-          <span>or use your account</span>
-          <input type="email" placeholder="Email" />
-          <input type="password" placeholder="Password" />
-          <a href="#">Forgot your password?</a>
-          <button>Sign In</button>
-        </form>
-      </div>
+        {/* Sign In Container */}
+        <div className="login-form-container sign-in-container">
+          <form className="login-form" action="#">
+            <h1 className="login-title">Sign in</h1>
+            <div className="login-social-container">
+              <a href="#" className="login-social-icon">
+                <i className="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" className="login-social-icon">
+                <i className="fab fa-google-plus-g"></i>
+              </a>
+              <a href="#" className="login-social-icon">
+                <i className="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+            <span className="login-span">or use your account</span>
+            <input className="login-input" type="email" placeholder="Email" />
+            <input
+              className="login-input"
+              type="password"
+              placeholder="Password"
+            />
+            <a href="#" className="login-anchor">
+              Forgot your password?
+            </a>
+            <button className="login-btn">Sign In</button>
+          </form>
+        </div>
 
-      {/* Overlay Container */}
-      <div className="overlay-container">
-        <div className="overlay">
-          
-          {/* Left Overlay Panel (Visible when Sign Up is active) */}
-          <div className="overlay-panel overlay-left">
-            <h1>Welcome Back!</h1>
-            <p>To keep connected with us please login with your personal info</p>
-            <button className="ghost" onClick={() => setIsRightPanelActive(false)}>
-              Sign In
-            </button>
-          </div>
+        {/* Overlay Container */}
+        <div className="login-overlay-container">
+          <div className="login-overlay">
+            {/* Left Overlay Panel (Visible when Sign Up is active) */}
+            <div className="login-overlay-panel login-overlay-left">
+              <h1 className="login-title">Welcome Back!</h1>
+              <p className="login-paragraph">
+                To keep connected with us please login with your personal info
+              </p>
+              <button
+                className="login-btn ghost"
+                onClick={() => setIsRightPanelActive(false)}
+              >
+                Sign In
+              </button>
+            </div>
 
-          {/* Right Overlay Panel (Visible when Sign In is active) */}
-          <div className="overlay-panel overlay-right">
-            <h1>Hello, Friend!</h1>
-            <p>Enter your personal details and start journey with us</p>
-            <button className="ghost" onClick={() => setIsRightPanelActive(true)}>
-              Sign Up
-            </button>
+            {/* Right Overlay Panel (Visible when Sign In is active) */}
+            <div className="login-overlay-panel login-overlay-right">
+              <h1 className="login-title">Hello, Friend!</h1>
+              <p className="login-paragraph">
+                Enter your personal details and start journey with us
+              </p>
+              <button
+                className="login-btn ghost"
+                onClick={() => setIsRightPanelActive(true)}
+              >
+                Sign Up
+              </button>
+            </div>
           </div>
-          
         </div>
       </div>
     </div>
