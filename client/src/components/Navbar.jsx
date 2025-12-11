@@ -43,7 +43,7 @@ const Navbar = () => {
           onMouseEnter={() => setIsPersonalHovered(true)}
           onMouseLeave={() => setIsPersonalHovered(false)}
         >
-          <Link to="/dashboard" className="business-link">Personal</Link>
+          <Link to="/transactions" className="business-link">Personal</Link>
           <svg
             className={`dropdown-arrow ${isPersonalHovered ? "rotated" : ""}`}
             viewBox="0 0 24 24"
@@ -62,7 +62,7 @@ const Navbar = () => {
           <div
             className={`dropdown-full ${isPersonalHovered ? "visible" : ""}`}
           >
-            <a href="#" className="dropdown-item">Profile</a>
+            <Link to="/transactions" className="dropdown-item">Transactions</Link>
             <a href="#" className="dropdown-item">Settings</a>
             <a href="#" className="dropdown-item">Support</a>
           </div>

@@ -1,0 +1,229 @@
+/* TransactionsContent.css */
+
+/* Main Container - Matches Dashboard styling logic to overlap Hero */
+.transactions-content {
+  position: relative;
+  z-index: 10;
+  margin-top: 100vh;
+  background-color: #050505;
+  min-height: 100vh;
+  padding: 40px 0 100px 0; /* No side padding on main, handled inside */
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  box-shadow: 0 -20px 50px rgba(0,0,0,0.8);
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Header */
+.content-header {
+  padding: 0 24px;
+  margin-bottom: 30px;
+}
+.content-header h2 { font-size: 2rem; margin: 0; }
+.content-header p { color: #666; margin: 5px 0 0; }
+
+/* Sticky Add Button - Top Right */
+.add-txn-btn {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  z-index: 100;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+  border: none;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.add-txn-btn:hover {
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* --- Date Section --- */
+.date-section {
+  margin-bottom: 40px;
+}
+
+.date-label {
+  padding: 0 24px;
+  color: #888;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+/* --- Horizontal Feed (Instagram Style) --- */
+.feed-scroll-container {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 0 24px; /* Left/Right padding for first/last card */
+  scroll-snap-type: x mandatory; /* The magic snap effect */
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 20px; /* Space for shadow */
+}
+
+/* Hide scrollbar */
+.feed-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-spacer {
+  min-width: 10px; /* Tiny spacer at end of list */
+}
+
+/* --- The Card --- */
+.txn-card {
+  position: relative;
+  flex: 0 0 85%; /* Shows 85% of card, peaking the next one */
+  max-width: 350px;
+  height: 200px;
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  scroll-snap-align: center; /* Snaps to center */
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.txn-card:active {
+  transform: scale(0.98);
+}
+
+/* Ambient Glow inside card */
+.card-bg-glow {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* Card Internals */
+.txn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.txn-icon {
+  font-size: 2rem;
+  background: rgba(255,255,255,0.05);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.txn-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.txn-details h4 {
+  font-size: 1.2rem;
+  margin: 0;
+  color: #fff;
+}
+
+.txn-details span {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* --- Options Menu --- */
+.menu-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: #555;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* Action Overlay (Edit/Delete) */
+.action-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column; /* Stacked buttons */
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 20;
+}
+
+.action-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.action-btn {
+  width: 140px;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.action-btn.edit {
+  background: white;
+  color: black;
+}
+
+.action-btn.delete {
+  background: #ff4444;
+  color: white;
+}
+
+.close-overlay {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .txn-card {
+    flex: 0 0 300px; /* Fixed width on desktop */
+    scroll-snap-align: start;
+  }
+}

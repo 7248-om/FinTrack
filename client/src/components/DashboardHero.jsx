@@ -44,7 +44,7 @@ function DashboardHero() {
       <div className="img-container">
         <img ref={img} className="image" src={bg} alt="background" />
         <div ref={text} className="text-container">
-          <h1>Dash<span>board.</span></h1>
+          <h1>dash<span>board.</span></h1>
         </div>
       </div>
     </div>

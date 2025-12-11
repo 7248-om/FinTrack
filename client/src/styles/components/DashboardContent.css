@@ -1,22 +1,16 @@
-/* DashboardContent.css */
+/* Scoped Dashboard Styles */
 
-/* --- 1. MAIN CONTAINER SETUP --- */
+/* Base container */
 .dashboard-content {
   position: relative;
   z-index: 10;
   margin-top: 100vh;
   background-color: #050505;
-  
-  /* CRITICAL: Force calculation to include padding */
   box-sizing: border-box;
   width: 100%;
-  max-width: 100vw; /* Hard stop at screen width */
-  overflow-x: hidden; /* Prevent horizontal scroll */
-  
-  padding-left: max(20px, 2vw);
-  padding-right: max(20px, 2vw);
-  padding-bottom: 100px; /* Space at bottom */
-  
+  max-width: 100vw;
+  overflow-x: hidden;
+  padding: 20px max(20px, 2vw) 100px; /* Simplified padding */
   border-top-left-radius: 32px;
   border-top-right-radius: 32px;
   box-shadow: 0 -20px 50px rgba(0,0,0,0.8);
@@ -25,51 +19,46 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.section-header {
+/* Scoped Section Header */
+.dashboard-content .section-header {
   margin-bottom: 20px;
 }
 
-.section-header h2 {
+.dashboard-content .section-header h2 {
   font-size: 2.5rem;
   margin: 0;
 }
 
-.section-header p {
+.dashboard-content .section-header p {
   color: #888;
   margin-top: 8px;
   font-size: 1rem;
 }
 
-/* --- 2. UNIVERSAL GRID FIX --- */
-/* Apply common rules to ALL grid containers */
-.bento-grid, .bento-grid-2, .bento-grid-3 {
+/* Scope Grids */
+.dashboard-content .bento-grid, 
+.dashboard-content .bento-grid-2, 
+.dashboard-content .bento-grid-3 {
   display: grid;
-  width: 100vh;
+  width: 100%; /* Changed from 100vh to 100% to fit container */
   box-sizing: border-box;
   margin-bottom: 50px;
-  
-  /* TIGHT GAPS: This controls the space between your cards */
   column-gap: 15px; 
   row-gap: 15px;
 }
 
-/* Specific Columns */
-
-/* Section 1: 3 Equal Columns */
-.bento-grid {
-  /* minmax(0, 1fr) is the SECRET SAUCE. 
-     It allows columns to shrink below content size. */
+.dashboard-content .bento-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: space-evenly;
 }
 
-/* Section 2 & 3: Asymmetric Columns */
-.bento-grid-2, .bento-grid-3 {
+.dashboard-content .bento-grid-2, 
+.dashboard-content .bento-grid-3 {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
 
-/* --- 3. UNIVERSAL CARD FIX --- */
-.card {
+/* CRITICAL FIX: Scope .card so it doesn't break Testimony */
+.dashboard-content .card {
   background: linear-gradient(145deg, #111111 0%, #1a1a1a 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
@@ -80,35 +69,30 @@
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   height: 100%;
-  
-  /* CRITICAL: Prevents the card from expanding due to Chart */
   min-width: 0; 
   overflow: hidden; 
 }
 
-.card:hover {
+.dashboard-content .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Wide Card Specifics */
-.wide-card {
-  /* Force it to span from line 1 to the very last line (-1) */
+.dashboard-content .wide-card {
   grid-column: 1 / -1; 
 }
 
-/* --- 4. ELEMENT STYLING --- */
-.graph-wrapper {
+/* Element Styling */
+.dashboard-content .graph-wrapper {
   width: 100%;
   flex-grow: 1;
   min-height: 250px;
   position: relative;
-  /* Ensure the wrapper doesn't leak */
   overflow: hidden; 
 }
 
-.card-label {
+.dashboard-content .card-label {
   color: #666;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -117,10 +101,10 @@
   margin-bottom: 16px;
 }
 
-.hero-number { font-size: 2.5rem; font-weight: 700; color: #fff; }
-.stat-number { font-size: 1.8rem; font-weight: 600; color: #fff; }
+.dashboard-content .hero-number { font-size: 2.5rem; font-weight: 700; color: #fff; }
+.dashboard-content .stat-number { font-size: 1.8rem; font-weight: 600; color: #fff; }
 
-.trend {
+.dashboard-content .trend {
   font-size: 0.85rem;
   padding: 4px 8px;
   border-radius: 4px;
@@ -130,23 +114,22 @@
   margin-top: 10px;
 }
 
-/* Transaction Table */
-.txn-table { width: 100%; border-collapse: collapse; }
-.txn-table th { text-align: left; color: #555; padding-bottom: 12px; font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid #333;}
-.txn-table td { padding: 16px 0; border-bottom: 1px solid #222; color: #ddd; font-size: 0.9rem; }
-.txn-table tr:last-child td { border-bottom: none; }
-.green { color: #4ade80; }
+/* Table */
+.dashboard-content .txn-table { width: 100%; border-collapse: collapse; }
+.dashboard-content .txn-table th { text-align: left; color: #555; padding-bottom: 12px; font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid #333;}
+.dashboard-content .txn-table td { padding: 16px 0; border-bottom: 1px solid #222; color: #ddd; font-size: 0.9rem; }
+.dashboard-content .txn-table tr:last-child td { border-bottom: none; }
+.dashboard-content .green { color: #4ade80; }
 
-/* --- 5. RESPONSIVE FIX --- */
+/* Responsive */
 @media (max-width: 1024px) {
-  /* Flatten ALL grids to 1 column on mobile/tablet */
-  .bento-grid, 
-  .bento-grid-2, 
-  .bento-grid-3 {
+  .dashboard-content .bento-grid, 
+  .dashboard-content .bento-grid-2, 
+  .dashboard-content .bento-grid-3 {
     grid-template-columns: minmax(0, 1fr);
   }
   
-  .wide-card {
+  .dashboard-content .wide-card {
     grid-column: 1 / -1;
   }
   

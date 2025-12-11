@@ -1,104 +1,92 @@
-html, body {
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
-}
+/* Scoped Testimony Styles */
 
-img{
-    width: 100%;
-    height:100%;
-    object-fit: cover;
-}
-.intro {
-  height: 0vh; /* Give space before Testimony section */
+/* 1. Scope generic classes to the wrapper */
+.testimony-wrapper .intro {
+  height: 0vh; 
   background: #fff;
 }
 
-.outro {
-  height: 100vh; /* Keeps final frame visible and prevents white screen */
-  background: #ded8c8; /* Match sticky section background */
+.testimony-wrapper .outro {
+  background: #ded8c8; 
 }
 
-section{
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+.testimony-wrapper .sticky {
+  position: relative;
+  background: #ded8c8;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.sticky{
-    position: relative;
-    background: #ded8c8;
-}
-.sticky-header{
-    position: absolute;
-    top:0;
-    left: 0;
-    width: 250vw;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    will-change: transform;
-  /* Forces GPU acceleration in Safari */
+.testimony-wrapper .sticky-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250vw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
   transform: translate3d(0, 0, 0); 
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
-.sticky-header h1{
-    margin: 0;
-    color: black;
-    font-size: 30vw;
-    font-weight: lighter;
-    line-height: 100%;
-    letter-spacing: -0.05em;
+
+/* Scoped h1 to prevent affecting other headers */
+.testimony-wrapper .sticky-header h1 {
+  margin: 0;
+  color: black;
+  font-size: 30vw;
+  font-weight: lighter;
+  line-height: 100%;
+  letter-spacing: -0.05em;
 }
-.card{
-    position: absolute;
-    top: 10%;
-    left: 100%;
-    width: 350px;
-    height: 500px;
-    background: #000;
-    border-radius: 1em;
-    padding: 0.5em;
-    will-change: transform;
-    z-index: 2;
-    will-change: transform, opacity;
-  /* Forces GPU acceleration in Safari */
+
+/* 2. CRITICAL FIX: Scope .card to avoid Dashboard conflict */
+.testimony-wrapper .card {
+  position: absolute;
+  top: 10%;
+  left: 100%;
+  width: 350px;
+  height: 500px;
+  background: #000;
+  border-radius: 1em;
+  padding: 0.5em;
+  will-change: transform;
+  z-index: 2;
+  will-change: transform, opacity;
   transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  
-  /* Ensure smooth borders in Safari */
   -webkit-font-smoothing: antialiased;
 }
 
-.card .card-img{
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border-radius: 0.5em;
+.testimony-wrapper .card .card-img {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 0.5em;
 }
 
-.card-content{
-    width: 100%;
-    height: 275px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 0.5em;
-    color:#fff;
+.testimony-wrapper .card-content {
+  width: 100%;
+  height: 275px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5em;
+  color: #fff;
 }
 
-.card-content h2{
-    font-size: 42px;
-    font-weight: lighter;
-    letter-spacing: -0.005em;
+.testimony-wrapper .card-content h2 {
+  font-size: 42px;
+  font-weight: lighter;
+  letter-spacing: -0.005em;
 }
 
-.card-content p{
-    font-size: 20px;
-    font-weight: lighter;
-    letter-spacing: -0.005em;
+.testimony-wrapper .card-content p {
+  font-size: 20px;
+  font-weight: lighter;
+  letter-spacing: -0.005em;
 }
-

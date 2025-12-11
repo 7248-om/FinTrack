@@ -74,10 +74,10 @@ const ServicesSection = () => {
             {/* <TextEffect> */}
           <div className="service-description">
             <TextEffect>
-            <h2>{service.title}</h2>
+            <h2 className="service-title">{service.title}</h2>
             </TextEffect>
             <TextEffect>
-            <p>{service.description}</p>
+            <p className="service-text">{service.description}</p>
             </TextEffect>
           </div>
             {/* </TextEffect> */}
