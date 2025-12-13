@@ -1,13 +1,15 @@
-/* TransactionsContent.css */
+/* ===============================
+   TRANSACTIONS CONTENT (FINAL)
+   =============================== */
 
-/* Main Container - Matches Dashboard styling logic to overlap Hero */
+/* Main Container */
 .transactions-content {
   position: relative;
   z-index: 10;
   margin-top: 100vh;
   background-color: #050505;
   min-height: 100vh;
-  padding: 40px 0 100px 0; /* No side padding on main, handled inside */
+  padding: 40px 0 100px;
   border-top-left-radius: 32px;
   border-top-right-radius: 32px;
   box-shadow: 0 -20px 50px rgba(0,0,0,0.8);
@@ -21,10 +23,108 @@
   padding: 0 24px;
   margin-bottom: 30px;
 }
-.content-header h2 { font-size: 2rem; margin: 0; }
-.content-header p { color: #666; margin: 5px 0 0; }
 
-/* Sticky Add Button - Top Right */
+.content-header h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.content-header p {
+  color: #666;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+/* ===============================
+   PREMIUM SEARCH BAR
+   =============================== */
+
+.search-bar {
+  position: sticky;
+  top: 20px;
+  z-index: 60;
+
+  margin: 0 16px 16px;
+  padding: 14px 18px;
+  border-radius: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.02)
+    );
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 18px 45px rgba(0,0,0,0.65);
+
+  transition: all 0.25s ease;
+}
+
+.search-bar:focus-within {
+  border-color: rgba(255,255,255,0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 25px 60px rgba(0,0,0,0.8);
+}
+
+/* Search icon */
+.search-icon {
+  font-size: 1.1rem;
+  color: #888;
+  pointer-events: none;
+}
+
+/* Input */
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+}
+
+.search-bar input::placeholder {
+  color: #777;
+}
+
+/* Clear button */
+.clear-search {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.clear-search:hover {
+  background: rgba(255,255,255,0.25);
+  transform: scale(1.1);
+}
+
+
+/* ===============================
+   FLOATING ADD BUTTON
+   =============================== */
 .add-txn-btn {
   position: fixed;
   top: 30px;
@@ -33,22 +133,119 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+  background: linear-gradient(135deg, #fff, #ccc);
   border: none;
   color: #000;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(255,255,255,0.3);
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .add-txn-btn:hover {
   transform: scale(1.1) rotate(90deg);
 }
 
-/* --- Date Section --- */
+/* ===============================
+   FILTER BAR (GLASSMORPHIC)
+   =============================== */
+.filter-bar {
+  position: sticky;
+  top: 80px;
+  z-index: 50;
+  margin: 0 16px 30px;
+  padding: 18px 20px;
+  border-radius: 24px;
+
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Category Chips */
+.filter-chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: #aaa;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.chip:hover {
+  color: white;
+  border-color: rgba(255,255,255,0.25);
+}
+
+.chip.active {
+  background: linear-gradient(135deg, #ffffff, #d4d4d4);
+  color: #000;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(255,255,255,0.35);
+}
+
+/* Filter Controls */
+.filter-row {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.filter-row select,
+.filter-row input[type="date"] {
+  appearance: none;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: white;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border 0.2s ease, background 0.2s ease;
+}
+
+.filter-row select:hover,
+.filter-row input[type="date"]:hover {
+  border-color: rgba(255,255,255,0.3);
+}
+
+.filter-row select:focus,
+.filter-row input[type="date"]:focus {
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+}
+
+.filter-row input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+/* ===============================
+   DATE GROUPING
+   =============================== */
 .date-section {
   margin-bottom: 40px;
 }
@@ -62,41 +259,42 @@
   margin-bottom: 15px;
 }
 
-/* --- Horizontal Feed (Instagram Style) --- */
+/* ===============================
+   HORIZONTAL FEED
+   =============================== */
 .feed-scroll-container {
   display: flex;
   gap: 16px;
   overflow-x: auto;
-  padding: 0 24px; /* Left/Right padding for first/last card */
-  scroll-snap-type: x mandatory; /* The magic snap effect */
+  padding: 0 24px 20px;
+  scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 20px; /* Space for shadow */
 }
 
-/* Hide scrollbar */
 .feed-scroll-container::-webkit-scrollbar {
   display: none;
 }
 
 .scroll-spacer {
-  min-width: 10px; /* Tiny spacer at end of list */
+  min-width: 10px;
 }
 
-/* --- The Card --- */
+/* ===============================
+   TRANSACTION CARD
+   =============================== */
 .txn-card {
   position: relative;
-  flex: 0 0 85%; /* Shows 85% of card, peaking the next one */
+  flex: 0 0 85%;
   max-width: 350px;
   height: 200px;
   background: #111;
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 24px;
   padding: 24px;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  scroll-snap-align: center; /* Snaps to center */
+  scroll-snap-align: center;
   overflow: hidden;
   transition: transform 0.3s;
 }
@@ -105,23 +303,22 @@
   transform: scale(0.98);
 }
 
-/* Ambient Glow inside card */
+/* Ambient Glow */
 .card-bg-glow {
   position: absolute;
   top: -50%;
   right: -50%;
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%);
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
   filter: blur(40px);
   pointer-events: none;
 }
 
-/* Card Internals */
+/* Card Content */
 .txn-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
 }
 
 .txn-icon {
@@ -138,13 +335,11 @@
 .txn-amount {
   font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.5px;
 }
 
 .txn-details h4 {
-  font-size: 1.2rem;
   margin: 0;
-  color: #fff;
+  font-size: 1.2rem;
 }
 
 .txn-details span {
@@ -152,30 +347,30 @@
   color: #666;
 }
 
-/* --- Options Menu --- */
+/* ===============================
+   CARD ACTION OVERLAY
+   =============================== */
 .menu-btn {
   position: absolute;
   bottom: 24px;
   right: 24px;
-  background: transparent;
+  background: none;
   border: none;
   color: #555;
   font-size: 1.2rem;
   cursor: pointer;
-  padding: 5px;
 }
 
-/* Action Overlay (Edit/Delete) */
 .action-overlay {
   position: absolute;
   inset: 0;
   background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(6px);
   display: flex;
-  flex-direction: column; /* Stacked buttons */
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 14px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -193,10 +388,10 @@
   border-radius: 30px;
   border: none;
   font-weight: 600;
-  cursor: pointer;
-  text-transform: uppercase;
   font-size: 0.8rem;
+  text-transform: uppercase;
   letter-spacing: 1px;
+  cursor: pointer;
 }
 
 .action-btn.edit {
@@ -220,10 +415,26 @@
   cursor: pointer;
 }
 
-/* Responsive adjustments */
+/* ===============================
+   RESPONSIVE
+   =============================== */
 @media (min-width: 768px) {
   .txn-card {
-    flex: 0 0 300px; /* Fixed width on desktop */
+    flex: 0 0 300px;
     scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    margin: 0 12px 24px;
+    padding: 16px;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .search-bar {
+    margin: 0 12px 14px;
   }
 }
