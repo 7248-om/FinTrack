@@ -1,4 +1,7 @@
-/* Background Blur */
+/* =============================== */
+/* 🌟 BACKGROUND OVERLAY (FADE IN) */
+/* =============================== */
+
 .modal-bg {
   position: fixed;
   inset: 0;
@@ -15,34 +18,191 @@
   pointer-events: auto;
 }
 
-/* Bottom Sheet */
+
+/* =============================== */
+/* 🌟 BOTTOM SHEET CONTAINER       */
+/* =============================== */
+
 .bottom-sheet {
   z-index: 3000;
   position: fixed;
   bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(100%); /* hidden by default */
   width: 100%;
   max-width: 600px;
   background: #111;
   border-top-left-radius: 28px;
   border-top-right-radius: 28px;
   padding: 25px;
-  padding-bottom: 20px; /* 👈 NEW */
+  padding-bottom: 20px;
   color: white;
-  transition: bottom .25s ease;
-  box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
+
+  /* Smooth slide-up animation */
+  transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,1);
+
   height: auto;
   max-height: 85vh;
   overflow-y: auto;
 }
 
-
+/* Activated → slide up */
 .bottom-sheet.slide-up {
-  bottom: 0;
+  transform: translateX(-50%) translateY(0);
 }
 
-/* Header drag handle */
+
+/* ======================================== */
+/* 🌟 BEGIN NAMESPACE — ONLY AFFECT MODAL   */
+/* ======================================== */
+
+.atm-modal * {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, Roboto, sans-serif;
+}
+
+
+/* =============================== */
+/* 🌟 TITLE STYLING                */
+/* =============================== */
+
+.atm-modal h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+
+/* =============================== */
+/* 🌟 LABELS                       */
+/* =============================== */
+
+.atm-modal label {
+  font-size: 0.85rem;
+  color: #bbb;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+
+/* =============================== */
+/* 🌟 INPUT FIELDS (FROSTED GLASS) */
+/* =============================== */
+
+.atm-modal input,
+.atm-modal select,
+.atm-modal textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+  transition: all .2s ease;
+}
+
+.atm-modal input:focus,
+.atm-modal select:focus,
+.atm-modal textarea:focus {
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.09);
+  outline: none;
+  box-shadow: 0 0 15px rgba(255,255,255,0.08);
+}
+
+.atm-modal textarea {
+  height: 90px;
+  resize: none;
+  line-height: 1.4;
+}
+
+
+/* =============================== */
+/* 🌟 INPUT SECTION SPACING        */
+/* =============================== */
+
+.atm-modal .modal-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+/* =============================== */
+/* 🌟 TYPE TOGGLE (EXPENSE/INCOME) */
+/* =============================== */
+
+.atm-modal .type-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.05);
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.atm-modal .type-toggle button {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all .25s ease;
+  cursor: pointer;
+}
+
+.atm-modal .type-toggle button.active {
+  background: white;
+  color: black;
+  box-shadow: 0 4px 15px rgba(255,255,255,0.25);
+}
+
+
+/* =============================== */
+/* 🌟 SUBMIT BUTTON (PREMIUM)      */
+/* =============================== */
+
+.atm-modal .add-btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #ffffffc7, #bdbdbd);
+  color: #000;
+  border: none;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 25px rgba(255,255,255,0.15);
+  transition: transform .15s ease, box-shadow .25s ease;
+}
+
+.atm-modal .add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255,255,255,0.25);
+}
+
+.atm-modal .add-btn:active {
+  transform: scale(0.98);
+}
+
+
+/* ======================================== */
+/* 🌟 HEADER DRAG HANDLE                    */
+/* ======================================== */
+
 .modal-header {
   width: 50px;
   height: 5px;
@@ -51,67 +211,7 @@
   margin: 0 auto 20px auto;
 }
 
-/* Inputs */
-.modal-inputs {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+/* ======================================== */
+/* 🌟 END OF FILE                            */
+/* ======================================== */
 
-.modal-inputs label {
-  font-size: 0.9rem;
-  color: #aaa;
-}
-
-.modal-inputs input,
-.modal-inputs select,
-.modal-inputs textarea {
-  width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  border: none;
-  background: #222;
-  color: white;
-  font-size: 1rem;
-}
-
-textarea {
-  height: 70px;
-  resize: none;
-}
-
-/* Type toggle */
-.type-toggle {
-  display: flex;
-  gap: 10px;
-}
-
-.type-toggle button {
-  flex: 1;
-  padding: 10px;
-  border-radius: 12px;
-  border: none;
-  background: #222;
-  color: #aaa;
-  cursor: pointer;
-}
-
-.type-toggle button.active {
-  background: #fff;
-  color: #000;
-  font-weight: 600;
-}
-
-/* Submit button */
-.add-btn {
-  margin-top: 20px;
-  width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #fff, #bbb);
-  color: black;
-  border: none;
-  border-radius: 16px;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-}

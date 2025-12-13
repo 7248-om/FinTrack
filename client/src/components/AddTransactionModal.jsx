@@ -10,7 +10,8 @@ const AddTransactionModal = ({ isOpen, onClose, onAdd }) => {
   const [notes, setNotes] = useState("");
 
   const handleSubmit = () => {
-    if (!title || !amount || !date) return alert("Please fill all required fields.");
+    if (!title || !amount || !date) 
+      return alert("Please fill all required fields.");
 
     const newTxn = {
       id: Date.now(),
@@ -28,25 +29,31 @@ const AddTransactionModal = ({ isOpen, onClose, onAdd }) => {
   };
 
   return (
-    <div className={`modal-bg ${isOpen ? "show" : ""}`} onClick={onClose}>
-      
-      <div
-        className={`bottom-sheet ${isOpen ? "slide-up" : ""}`}
+    <div className="atm-modal">
+
+      {/* Background blur */}
+      <div 
+        className={`modal-bg ${isOpen ? "show" : ""}`} 
+        onClick={onClose}
+      ></div>
+
+      {/* Bottom sheet */}
+      <div 
+        className={`bottom-sheet ${isOpen ? "slide-up" : ""}`} 
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header"></div>
 
         <h2>Add Transaction</h2>
 
-        {/* Input fields */}
         <div className="modal-inputs">
 
           <label>Title</label>
           <input 
-            type="text" 
-            placeholder="Starbucks, Uber, Rent..." 
+            type="text"
+            placeholder="Starbucks, Uber, Rent..."
             value={title}
-            onChange={(e) => setTitle(e.target.value)} 
+            onChange={(e) => setTitle(e.target.value)}
           />
 
           <label>Amount</label>
@@ -54,7 +61,7 @@ const AddTransactionModal = ({ isOpen, onClose, onAdd }) => {
             type="number"
             placeholder="₹0.00"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)} 
+            onChange={(e) => setAmount(e.target.value)}
           />
 
           <label>Type</label>
@@ -99,7 +106,6 @@ const AddTransactionModal = ({ isOpen, onClose, onAdd }) => {
           />
         </div>
 
-        {/* Submit Button */}
         <button className="add-btn" onClick={handleSubmit}>
           Add Transaction
         </button>
