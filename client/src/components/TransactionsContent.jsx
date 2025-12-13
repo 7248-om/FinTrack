@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import "../styles/components/TransactionsContent.css";
+import AddTransactionModal from "./AddTransactionModal";
 
-// --- Mock Data Generator ---
-// In a real app, this comes from an API and is sorted by date
+// --- Mock Data ---
 const rawTransactions = [
   { id: 1, title: "Starbucks", category: "Food", amount: -5.50, date: "Today", img: "☕" },
   { id: 2, title: "Uber Ride", category: "Transport", amount: -24.20, date: "Today", img: "🚗" },
@@ -14,33 +14,51 @@ const rawTransactions = [
   { id: 8, title: "Pharmacy", category: "Health", amount: -12.50, date: "Oct 24", img: "💊" },
 ];
 
-// Helper to group data by date
+// Grouping helper
 const groupTransactions = (data) => {
   return data.reduce((groups, txn) => {
     const date = txn.date;
-    if (!groups[date]) {
-      groups[date] = [];
-    }
+    if (!groups[date]) groups[date] = [];
     groups[date].push(txn);
     return groups;
   }, {});
 };
 
-const TransactionsContent = () => {
-  const groupedData = groupTransactions(rawTransactions);
+const TransactionsContent = ({setShowNavbar}) => {
+
+  // MAIN STATE — store all transactions here
+  const [transactions, setTransactions] = useState(rawTransactions);
+
+  // MODAL STATE
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // For Edit/Delete overlay
   const [activeMenuId, setActiveMenuId] = useState(null);
 
-  // Toggle Edit/Delete menu
+  // Add new transaction to list
+  const addTransaction = (txn) => {
+    setTransactions([txn, ...transactions]);
+  };
+
+  const groupedData = groupTransactions(transactions);
+
   const toggleMenu = (id) => {
     setActiveMenuId(activeMenuId === id ? null : id);
   };
 
   return (
     <div className="transactions-content">
-      
-      {/* Floating Add Button (Top Right) */}
-      <button className="add-txn-btn">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+
+      {/* Floating Add Button */}
+      <button
+  className="add-txn-btn"
+  onClick={() => {
+    setIsModalOpen(true);
+    setShowNavbar(false);  // HIDE NAVBAR
+  }}
+>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" strokeWidth="3">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
@@ -55,20 +73,18 @@ const TransactionsContent = () => {
       {Object.keys(groupedData).map((date, index) => (
         <div key={index} className="date-section">
           <h3 className="date-label">{date}</h3>
-          
-          {/* Horizontal Scroll Container */}
+
           <div className="feed-scroll-container">
             {groupedData[date].map((txn) => (
               <div key={txn.id} className="txn-card">
-                
-                {/* Card Background Visuals */}
+
                 <div className="card-bg-glow"></div>
 
-                {/* Card Content */}
                 <div className="txn-top">
                   <div className="txn-icon">{txn.img}</div>
-                  <div className="txn-amount" style={{ color: txn.amount > 0 ? '#4ade80' : 'white' }}>
-                    {txn.amount > 0 ? '+' : ''}₹{Math.abs(txn.amount)}
+                  <div className="txn-amount"
+                    style={{ color: txn.amount > 0 ? "#4ade80" : "white" }}>
+                    {txn.amount > 0 ? "+" : ""}₹{Math.abs(txn.amount)}
                   </div>
                 </div>
 
@@ -77,28 +93,36 @@ const TransactionsContent = () => {
                   <span>{txn.category}</span>
                 </div>
 
-                {/* Options Button (3 dots) */}
                 <button className="menu-btn" onClick={() => toggleMenu(txn.id)}>
-                   •••
+                  •••
                 </button>
 
-                {/* Edit/Delete Overlay */}
-                <div className={`action-overlay ${activeMenuId === txn.id ? 'active' : ''}`}>
-                    <button className="action-btn edit" onClick={() => console.log('Edit', txn.id)}>Edit</button>
-                    <button className="action-btn delete" onClick={() => console.log('Delete', txn.id)}>Delete</button>
-                    <button className="close-overlay" onClick={(e) => { e.stopPropagation(); setActiveMenuId(null); }}>×</button>
+                {/** Overlay */}
+                <div className={`action-overlay ${activeMenuId === txn.id ? "active" : ""}`}>
+                  <button className="action-btn edit">Edit</button>
+                  <button className="action-btn delete">Delete</button>
+                  <button className="close-overlay" onClick={() => setActiveMenuId(null)}>×</button>
                 </div>
 
               </div>
             ))}
-            
-            {/* Spacer for scroll padding */}
+
             <div className="scroll-spacer"></div>
           </div>
         </div>
       ))}
-      
-      <div style={{ height: '100px' }}></div>
+
+      {/* Add Transaction Modal */}
+      <AddTransactionModal
+  isOpen={isModalOpen}
+  onClose={() => {
+    setIsModalOpen(false);
+    setShowNavbar(true);   // SHOW NAVBAR BACK
+  }}
+  onAdd={addTransaction}
+/>
+
+      <div style={{ height: "100px" }}></div>
     </div>
   );
 };
