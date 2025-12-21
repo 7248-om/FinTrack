@@ -25,7 +25,7 @@ const HomeHero = () => {
         <div className="brand-name">quantora.</div>
 
         <div className="auth-buttons">
-          <button className="auth-btn" onClick={() => window.location.href = '/login'}>
+          <button className="auth-btn" onClick={() => window.location.href = '/auth'}>
             <span>Login</span>
           </button>
           <button className="auth-btn">

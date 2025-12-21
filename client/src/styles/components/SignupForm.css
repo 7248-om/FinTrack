@@ -1,0 +1,254 @@
+/* Container Animations */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signup-container {
+  animation: slideUpFade 0.5s ease-out forwards;
+  padding-bottom: 3rem; /* pb-12 */
+  width: 100%;
+}
+
+/* Typography */
+.signup-title {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 2.5rem; /* mb-10 */
+  letter-spacing: -0.025em; /* tracking-tight */
+  color: inherit;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* space-y-4 */
+}
+
+.form-group {
+  width: 100%;
+}
+
+/* Input Wrappers (Shared Logic) */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #FDF5F4;
+  border-radius: 1rem; /* rounded-2xl */
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #ff3b1d;
+  background-color: #ffffff;
+}
+
+/* Icons and Inputs */
+.input-icon {
+  padding-left: 1.25rem; /* pl-5 */
+  color: #9ca3af; /* text-gray-400 */
+  display: flex;
+  align-items: center;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 1.25rem 1rem; /* py-5 px-4 */
+  background-color: transparent;
+  outline: none;
+  border: none;
+  color: #1f2937; /* text-gray-800 */
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.custom-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Specific: Select Dropdown */
+.country-select {
+  width: 100%;
+  padding: 1.25rem 1.25rem; /* py-5 px-5 */
+  background-color: transparent;
+  outline: none;
+  border: none;
+  color: #1f2937;
+  font-weight: 500;
+  font-size: 1rem;
+  appearance: none; /* Hide default arrow */
+  cursor: pointer;
+  z-index: 1; /* Ensure text is above arrow wrapper */
+}
+
+.select-arrow-wrapper {
+  position: absolute;
+  right: 1.25rem; /* right-5 */
+  pointer-events: none;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+}
+
+/* Specific: Password Toggle */
+.toggle-password-btn {
+  padding-right: 1.25rem; /* pr-5 */
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-password-btn:hover {
+  color: #4b5563;
+}
+
+/* Specific: Phone Dial Code */
+.dial-code-display {
+  padding-left: 1.25rem; /* pl-5 */
+  display: flex;
+  align-items: center;
+  gap: 0.375rem; /* gap-1.5 */
+  min-width: 80px;
+  color: #4b5563; /* text-gray-600 */
+  font-weight: 500;
+  border-right: 1px solid #e5e7eb; /* border-gray-200 */
+  margin-right: 0.5rem; /* mr-2 */
+  height: 100%;
+}
+
+/* Terms Checkbox */
+.terms-container {
+  padding-top: 1rem; /* pt-4 */
+}
+
+.terms-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem; /* gap-3 */
+  cursor: pointer;
+}
+
+.checkbox-wrapper {
+  position: relative;
+  margin-top: 0.25rem; /* mt-1 */
+  width: 1.25rem; /* w-5 */
+  height: 1.25rem; /* h-5 */
+}
+
+.hidden-checkbox {
+  display: none; /* peer hidden */
+}
+
+.custom-checkbox-box {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #e5e7eb; /* border-gray-200 */
+  border-radius: 0.375rem; /* rounded-md */
+  background-color: white;
+  transition: all 0.2s ease;
+}
+
+/* Checkbox Checked State */
+.hidden-checkbox:checked + .custom-checkbox-box {
+  background-color: #ff3b1d;
+  border-color: #ff3b1d;
+}
+
+.checkmark-icon {
+  position: absolute;
+  inset: 0;
+  width: 0.75rem; /* w-3 */
+  height: 0.75rem; /* h-3 */
+  margin: auto;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hidden-checkbox:checked ~ .checkmark-icon {
+  opacity: 1;
+}
+
+.terms-text {
+  font-size: 0.8125rem; /* text-[13px] */
+  line-height: 1.375; /* leading-snug */
+  color: #6b7280; /* text-gray-500 */
+  font-weight: 500;
+}
+
+.terms-link {
+  color: #ff3b1d;
+  text-decoration: none;
+}
+
+.terms-link:hover {
+  text-decoration: underline;
+}
+
+/* Submit Section */
+.signup-actions {
+  padding-top: 1.5rem; /* pt-6 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.signup-submit-btn {
+  width: 100%;
+  padding: 1rem 0; /* py-4 */
+  border-radius: 1rem; /* rounded-2xl */
+  font-weight: 700;
+  font-size: 1.125rem; /* text-lg */
+  border: none;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.btn-active {
+  background-color: #ff3b1d;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-active:hover {
+  background-color: #e63218;
+}
+
+.btn-active:active {
+  transform: scale(0.98);
+}
+
+.btn-disabled {
+  background-color: #FDF5F4;
+  color: #d1d5db; /* text-gray-300 */
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.login-prompt {
+  font-size: 0.875rem; /* text-sm */
+  color: #4b5563; /* text-gray-600 */
+  margin-top: 1.5rem; /* mt-6 */
+  font-weight: 500;
+}
+
+.login-link {
+  color: #ff3b1d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}

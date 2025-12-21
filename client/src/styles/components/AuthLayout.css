@@ -1,0 +1,260 @@
+/* Main Layout Container */
+.auth-layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: white;
+  color: #111827; /* text-gray-900 */
+  overflow: hidden;
+}
+
+/* =========================================
+   Left Section (Form Area)
+   ========================================= */
+.left-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem; /* p-6 */
+  position: relative;
+  overflow-y: auto;
+}
+
+/* Header */
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem; /* mb-8 */
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* space-x-2 */
+  padding: 0.375rem 0.75rem; /* px-3 py-1.5 */
+  border-radius: 9999px; /* rounded-full */
+  border: 1px solid #f3f4f6; /* border-gray-100 */
+  background-color: #f9fafb; /* bg-gray-50 */
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.lang-btn:hover {
+  background-color: #f3f4f6; /* hover:bg-gray-100 */
+}
+
+.flag-icon {
+  font-size: 1.25rem; /* text-xl */
+}
+
+.chevron-icon {
+  color: #6b7280; /* text-gray-500 */
+}
+
+/* Main Content Area (Outlet) */
+.auth-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  margin: 0 auto; /* mx-auto */
+  padding-top: 1rem; /* pt-4 */
+}
+
+/* Footer */
+.auth-footer {
+  margin-top: auto;
+  padding-top: 3rem; /* pt-12 */
+  font-size: 0.75rem; /* text-xs */
+  color: #9ca3af; /* text-gray-400 */
+  border-top: 1px solid #f3f4f6; /* border-gray-100 */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem; /* gap-x-4 */
+  row-gap: 0.5rem; /* gap-y-2 */
+}
+
+.footer-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: #4b5563; /* text-gray-600 */
+}
+
+.footer-dot {
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+/* =========================================
+   Right Section (Media Area)
+   ========================================= */
+.right-section {
+  display: none; /* Hidden on mobile */
+}
+
+.media-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  background-color: black;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+}
+
+/* Video Background */
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+/* Overlay Content */
+.media-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem; /* p-12 */
+  color: white;
+}
+
+.hero-text-container {
+  margin-top: auto;
+  margin-bottom: 4rem; /* mb-16 */
+}
+
+.hero-title {
+  font-size: 3rem; /* text-5xl */
+  font-weight: 700;
+  margin-bottom: 1rem; /* mb-4 */
+  line-height: 1.1; /* leading-tight */
+}
+
+.hero-subtitle {
+  font-size: 1.125rem; /* text-lg */
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+}
+
+/* Partners */
+.partners-container {
+  margin-top: auto;
+}
+
+.partners-label {
+  font-size: 0.875rem; /* text-sm */
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.5rem; /* mb-6 */
+  font-weight: 500;
+}
+
+.partners-list {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* gap-4 */
+}
+
+.partner-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* gap-2 */
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px); /* backdrop-blur-md */
+  padding: 0.625rem 1rem; /* px-4 py-2.5 */
+  border-radius: 1rem; /* rounded-2xl */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.partner-logo {
+  height: 1.5rem; /* h-6 */
+}
+
+.partner-name {
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500;
+}
+
+/* Gradient Overlay */
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent, transparent);
+  pointer-events: none;
+}
+
+/* =========================================
+   Floating Button
+   ========================================= */
+.support-float-btn {
+  position: fixed;
+  bottom: 1.5rem; /* bottom-6 */
+  right: 1.5rem; /* right-6 */
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* gap-2 */
+  background-color: #001529; /* Custom dark blue from input */
+  color: white;
+  padding: 0.75rem 1.25rem; /* px-5 py-3 */
+  border-radius: 9999px;
+  border: none;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); /* shadow-xl */
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.support-float-btn:hover {
+  transform: scale(1.05);
+}
+
+.support-text {
+  font-weight: 600;
+  font-size: 0.875rem; /* text-sm */
+}
+
+/* =========================================
+   Responsive Breakpoints (Tailwind 'lg' ~ 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+  .auth-layout-container {
+    flex-direction: row; /* lg:flex-row */
+  }
+
+  /* Left Section Adjustments */
+  .left-section {
+    padding: 3rem; /* lg:p-12 */
+  }
+
+  .auth-header {
+    margin-bottom: 3rem; /* lg:mb-12 */
+  }
+
+  .auth-main {
+    padding-top: 2.5rem; /* lg:pt-10 */
+  }
+
+  /* Right Section Visibility */
+  .right-section {
+    display: flex; /* lg:flex */
+    width: 50%; /* lg:w-1/2 */
+    padding: 1.5rem; /* p-6 */
+    height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+}
