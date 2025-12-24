@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import LoginForm from '../src/components/LoginForm';
 import AuthLayout from '../src/components/AuthLayout';
 import SignupForm from '../src/components/SignupForm';
+import ForgotPasswordForm from '../src/components/ForgotPasswordForm';  
 
 const Auth = () => {
   return (
@@ -13,6 +14,7 @@ const Auth = () => {
         <Route index element={<Navigate to="login" replace />} />
         <Route path="login" element={<LoginForm />} />
         <Route path="signup" element={<SignupForm />} />
+        <Route path="forgot-password" element={<ForgotPasswordForm />} />
       </Route>
     </Routes>
   );

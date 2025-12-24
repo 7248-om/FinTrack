@@ -45,7 +45,7 @@ const LoginForm = () => {
             </button>
           </div>
           <div className="forgot-password-container">
-            <a href="#" className="forgot-password-link">Forgot password?</a>
+            <Link to="/forgot-password" className="text-sm text-[#ff3b1d] font-semibold hover:underline">Forgot password?</Link>
           </div>
         </div>
 
