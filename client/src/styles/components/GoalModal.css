@@ -1,0 +1,125 @@
+/* Dark Overlay */
+.goal-modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modal Card */
+.goal-modal-glass {
+  width: 90%;
+  max-width: 450px;
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+  color: white;
+  animation: modalPop 0.3s ease-out;
+}
+
+@keyframes modalPop {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Header */
+.gm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #222;
+}
+
+.gm-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(to right, #fff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gm-close-btn {
+  background: none; border: none; color: #666;
+  font-size: 2rem; cursor: pointer; line-height: 1;
+}
+.gm-close-btn:hover { color: #fff; }
+
+/* List Items */
+.goal-list {
+  display: flex; flex-direction: column; gap: 15px;
+  max-height: 350px; overflow-y: auto; margin-bottom: 25px;
+}
+
+.goal-item {
+  background: #111;
+  border: 1px solid #222;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.g-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.g-icon { font-size: 1.5rem; background: #222; padding: 8px; border-radius: 10px; }
+.g-info { flex: 1; display: flex; flex-direction: column; }
+.g-name { font-weight: 600; font-size: 1rem; }
+.g-values { font-size: 0.8rem; color: #888; font-family: monospace; }
+
+.g-actions { display: flex; gap: 8px; }
+.g-btn {
+  width: 32px; height: 32px; border: none; border-radius: 8px;
+  cursor: pointer; font-weight: bold; transition: 0.2s;
+}
+.g-btn.deposit { background: rgba(74, 222, 128, 0.1); color: #4ade80; }
+.g-btn.deposit:hover { background: #4ade80; color: black; }
+.g-btn.delete { background: transparent; color: #444; }
+.g-btn.delete:hover { color: #ff4444; }
+
+/* Progress Bar inside Card */
+.g-progress-bg {
+  height: 6px; width: 100%; background: #222; border-radius: 4px; overflow: hidden;
+}
+.g-progress-fill {
+  height: 100%; background: #4ade80; border-radius: 4px;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+  transition: width 0.5s ease;
+}
+
+/* Inputs */
+.gm-input-group { margin-bottom: 20px; }
+.gm-input-group label { display: block; color: #888; font-size: 0.8rem; margin-bottom: 8px; text-transform: uppercase; font-weight: 600; }
+.gm-input-group input {
+  width: 100%; background: #111; border: 1px solid #333; padding: 12px;
+  border-radius: 12px; color: white; font-size: 1.1rem;
+}
+.gm-input-group input:focus { border-color: #4ade80; outline: none; }
+
+.gm-row { display: flex; gap: 15px; }
+.gm-input-group.half { flex: 1; }
+
+/* Icons Grid */
+.icon-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.icon-chip {
+  background: #111; border: 1px solid #333; font-size: 1.5rem;
+  padding: 10px; border-radius: 12px; cursor: pointer; transition: 0.2s;
+}
+.icon-chip.active { border-color: #4ade80; background: rgba(74, 222, 128, 0.1); }
+
+/* Main Buttons */
+.gm-actions { display: flex; gap: 12px; }
+.gm-action-btn {
+  flex: 1; padding: 16px; border-radius: 14px; font-weight: 700; cursor: pointer; border: none;
+}
+.gm-action-btn.primary { background: #4ade80; color: black; }
+.gm-action-btn.primary:hover { background: #3ecf72; }
+.gm-action-btn.secondary { background: #222; color: white; }
+
+.empty-state { text-align: center; color: #555; padding: 20px; font-style: italic; }

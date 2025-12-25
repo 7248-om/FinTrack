@@ -1,0 +1,232 @@
+/* Full Screen Overlay - Centered & Dimmed */
+.budget-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85); /* Darker background for focus */
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The Modal Card - Matte Black & Neon Glow */
+.budget-modal-glass {
+  width: 90%;
+  max-width: 480px;
+  background: #0a0a0a; /* Matches Dashboard Card */
+  border: 1px solid #333;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+  color: white;
+  animation: modalPop 0.3s ease-out;
+  position: relative;
+}
+
+@keyframes modalPop {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Header Section */
+.bm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #222;
+}
+
+.bm-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #fff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bm-close-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: 0.2s;
+  line-height: 1;
+}
+.bm-close-btn:hover { color: #fff; transform: rotate(90deg); }
+
+/* List View Items */
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 350px;
+  overflow-y: auto;
+  margin-bottom: 25px;
+  padding-right: 5px; /* Space for scrollbar */
+}
+
+.budget-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  border: 1px solid #222;
+  padding: 16px 20px;
+  border-radius: 16px;
+  transition: 0.2s;
+}
+.budget-item:hover { border-color: #444; transform: translateY(-2px); }
+
+.b-info { display: flex; flex-direction: column; gap: 4px; }
+.b-cat { font-weight: 600; font-size: 1.1rem; color: #fff; }
+.b-limit { font-size: 0.9rem; color: #888; font-family: monospace; }
+
+.b-delete {
+  background: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: 0.2s;
+}
+.b-delete:hover { background: #ff4444; color: white; }
+
+/* Add View Inputs */
+.bm-input-group { margin-bottom: 24px; }
+.bm-input-group label {
+  display: block;
+  color: #888;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Category Grid Chips */
+.category-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.cat-chip {
+  background: #161616;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 10px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: 0.2s;
+}
+.cat-chip:hover { border-color: #666; color: white; }
+.cat-chip.active {
+  background: #4ade80;
+  border-color: #4ade80;
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+}
+
+/* Numeric Input */
+.bm-input-group input[type="number"] {
+  width: 100%;
+  background: #111;
+  border: 1px solid #333;
+  padding: 16px;
+  border-radius: 12px;
+  color: white;
+  font-size: 1.2rem;
+  font-family: monospace;
+  outline: none;
+  transition: 0.2s;
+}
+.bm-input-group input[type="number"]:focus {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.1);
+}
+
+/* Footer Buttons */
+.bm-actions { display: flex; gap: 12px; margin-top: 10px; }
+
+.bm-action-btn {
+  flex: 1;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.bm-action-btn.primary {
+  background: #4ade80;
+  color: #000;
+}
+.bm-action-btn.primary:hover {
+  background: #3ecf72;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(74, 222, 128, 0.3);
+}
+
+.bm-action-btn.secondary {
+  background: #222;
+  color: #fff;
+}
+.bm-action-btn.secondary:hover { background: #333; }
+
+.empty-state { text-align: center; color: #555; font-style: italic; padding: 20px; }
+/* ... existing CSS ... */
+
+/* Period / Frequency Toggle */
+.period-toggle {
+  display: flex;
+  background: #000;
+  border: 1px solid #333;
+  padding: 5px;
+  border-radius: 12px;
+  gap: 8px;
+}
+
+.period-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #666;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.period-btn:hover {
+  color: #fff;
+  background: #111;
+}
+
+.period-btn.active {
+  background: #1a1a1a;
+  color: #4ade80; /* Neon Green Text */
+  border-color: #4ade80; /* Neon Green Border */
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.15);
+}

@@ -1,11 +1,27 @@
-import React from "react";
+import React, { useState, useMemo } from "react";
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, LineChart, Line, CartesianGrid
 } from "recharts";
 import "../styles/components/DashboardContent.css";
+import BudgetModal from "./BudgetModal"; 
+import GoalModal from "./GoalModal"; 
 
-// --- Mock Data ---
+// --- Initial Mock Data ---
+const INITIAL_BUDGETS = [
+  { id: '1', category: 'Housing', limit: 2000, spent: 1450, period: 'Monthly' },
+  { id: '2', category: 'Food', limit: 800, spent: 600, period: 'Monthly' },
+  { id: '3', category: 'Travel', limit: 400, spent: 150, period: 'Monthly' },
+  { id: '4', category: 'Savings', limit: 1000, spent: 1000, period: 'Monthly' },
+];
+
+const INITIAL_GOALS = [
+  { id: '1', name: "Porsche 911", current: 45000, target: 120000, icon: "🏎️" },
+  { id: '2', name: "Europe Trip", current: 2000, target: 5000, icon: "✈️" },
+];
+
+const COLORS = ["#ffffff", "#666666", "#333333", "#111111", "#4ade80"];
+
 const spendData = [
   { name: "Mon", amt: 2400 }, { name: "Tue", amt: 1398 },
   { name: "Wed", amt: 9800 }, { name: "Thu", amt: 3908 },
@@ -13,18 +29,37 @@ const spendData = [
   { name: "Sun", amt: 4300 },
 ];
 
-const categoryData = [
-  { name: "Housing", value: 35 }, { name: "Food", value: 25 },
-  { name: "Travel", value: 20 }, { name: "Savings", value: 20 },
-];
-const COLORS = ["#ffffff", "#666666", "#333333", "#111111"];
-
 const investmentData = [
   { name: 'Jan', val: 4000 }, { name: 'Feb', val: 3000 }, { name: 'Mar', val: 5000 },
   { name: 'Apr', val: 2780 }, { name: 'May', val: 1890 }, { name: 'Jun', val: 6390 },
 ];
 
 const DashboardContent = () => {
+  // 1. Manage State for Budgets & Modal
+  const [budgets, setBudgets] = useState(INITIAL_BUDGETS);
+  const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
+
+  // 2. Manage State for Goals & Modal (Moved INSIDE the component)
+  const [goals, setGoals] = useState(INITIAL_GOALS);
+  const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);
+
+  // 3. Derive Chart Data dynamically from state
+  const pieData = useMemo(() => {
+    return budgets.map(b => ({
+      name: b.category,
+      value: b.limit, 
+      spent: b.spent
+    }));
+  }, [budgets]);
+
+  // 4. Calculate "Used" Percentage for the Center Text
+  const { totalSpent, percentageUsed } = useMemo(() => {
+    const totalLimit = budgets.reduce((acc, b) => acc + Number(b.limit), 0);
+    const totalSpent = budgets.reduce((acc, b) => acc + Number(b.spent), 0);
+    const percentageUsed = totalLimit > 0 ? Math.round((totalSpent / totalLimit) * 100) : 0;
+    return { totalLimit, totalSpent, percentageUsed };
+  }, [budgets]);
+
   return (
     <div className="dashboard-content">
       
@@ -35,7 +70,6 @@ const DashboardContent = () => {
       </div>
 
       <div className="bento-grid">
-        {/* Row 1: Three Equal Cards for alignment */}
         <div className="card">
           <div>
             <div className="card-label">Total Balance</div>
@@ -51,10 +85,9 @@ const DashboardContent = () => {
         
         <div className="card">
           <div className="card-label">Expenses</div>
-          <div className="stat-number">₹3,400</div>
+          <div className="stat-number">₹{totalSpent.toLocaleString()}</div>
         </div>
 
-        {/* Row 2: Wide Graph */}
         <div className="card wide-card">
           <div className="card-label">Weekly Activity</div>
           <div className="graph-wrapper">
@@ -84,51 +117,91 @@ const DashboardContent = () => {
       </div>
 
       <div className="bento-grid-2">
+        {/* --- CARD: Monthly Budget --- */}
         <div className="card">
-          <div className="card-label">Monthly Budget</div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+            <div className="card-label" style={{ marginBottom: 0 }}>Monthly Budget</div>
+            <button 
+              onClick={() => setIsBudgetModalOpen(true)}
+              style={{
+                background: 'rgba(74, 222, 128, 0.1)', 
+                color: '#4ade80', 
+                border: 'none', 
+                borderRadius: '4px',
+                padding: '4px 12px',
+                cursor: 'pointer',
+                fontSize: '0.8rem',
+                fontWeight: '600'
+              }}
+            >
+              + Manage
+            </button>
+          </div>
+
           <div style={{ position: 'relative', height: '220px', width: '100%' }}>
             <ResponsiveContainer width="99%" height="100%">
                 <PieChart>
                 <Pie 
-                    data={categoryData} 
+                    data={pieData} 
                     innerRadius={60} 
                     outerRadius={80} 
                     dataKey="value" 
                     paddingAngle={5}
                 >
-                    {categoryData.map((entry, index) => (
-                    <Cell key={`cell-₹{index}`} fill={COLORS[index % COLORS.length]} stroke="none" />
+                    {pieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} stroke="none" />
                     ))}
                 </Pie>
-                <Tooltip contentStyle={{background:'#000', border:'1px solid #333', borderRadius:'8px'}} itemStyle={{color:'#fff'}}/>
+                <Tooltip 
+                  formatter={(value, name, props) => [`₹${props.payload.spent} / ₹${value}`, name]}
+                  contentStyle={{background:'#000', border:'1px solid #333', borderRadius:'8px'}} 
+                  itemStyle={{color:'#fff'}}
+                />
                 </PieChart>
             </ResponsiveContainer>
+            
             <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', pointerEvents: 'none' }}>
-               <div style={{fontSize: '1.5rem', fontWeight: 'bold'}}>75%</div>
+               <div style={{fontSize: '1.5rem', fontWeight: 'bold'}}>{percentageUsed}%</div>
                <div style={{color: '#666', fontSize: '0.8rem'}}>Used</div>
             </div>
           </div>
         </div>
 
+        {/* --- CARD: Active Goals --- */}
         <div className="card">
-          <div className="card-label">Active Goals</div>
-          {/* Flex column to distribute space evenly */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <div className="card-label" style={{ marginBottom: 0 }}>Active Goals</div>
+            <button 
+              onClick={() => setIsGoalModalOpen(true)}
+              style={{
+                background: 'rgba(74, 222, 128, 0.1)', color: '#4ade80', 
+                border: 'none', borderRadius: '4px', padding: '4px 12px',
+                cursor: 'pointer', fontSize: '0.8rem', fontWeight: '600'
+              }}
+            >
+              + Manage
+            </button>
+          </div>
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', justifyContent: 'center', height: '100%' }}>
-            {[
-                { name: "Porsche 911", current: "45k", target: "120k", pct: "35%" },
-                { name: "Europe Trip", current: "2k", target: "5k", pct: "40%" },
-                { name: "Emergency Fund", current: "10k", target: "10k", pct: "100%", done: true }
-            ].map((g, i) => (
-                <div key={i}>
+            {goals.map((g) => {
+              const pct = Math.min(100, Math.round((g.current / g.target) * 100));
+              const isDone = pct >= 100;
+              return (
+                <div key={g.id}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: '#ccc', fontSize: '0.9rem' }}>
-                        <span>{g.name}</span>
-                        <span>{g.current} / {g.target}</span>
+                        <span style={{display:'flex', gap:'8px', alignItems:'center'}}>
+                          <span>{g.icon}</span> {g.name}
+                        </span>
+                        <span>{g.current >= 1000 ? (g.current/1000).toFixed(1)+'k' : g.current} / {g.target >= 1000 ? (g.target/1000).toFixed(0)+'k' : g.target}</span>
                     </div>
                     <div style={{ height: '6px', background: '#333', borderRadius: '4px', overflow: 'hidden' }}>
-                        <div style={{ width: g.pct, background: g.done ? '#4ade80' : 'white', height: '100%' }}></div>
+                        <div style={{ width: `${pct}%`, background: isDone ? '#4ade80' : 'white', height: '100%', transition: 'width 0.5s' }}></div>
                     </div>
                 </div>
-            ))}
+              );
+            })}
+            {goals.length === 0 && <div style={{color:'#666', textAlign:'center', fontStyle:'italic'}}>No active goals</div>}
           </div>
         </div>
       </div>
@@ -171,6 +244,21 @@ const DashboardContent = () => {
       </div>
       
       <div style={{ height: '100px' }}></div>
+
+      {/* 5. Render the Modals */}
+      <BudgetModal 
+        isOpen={isBudgetModalOpen} 
+        onClose={() => setIsBudgetModalOpen(false)}
+        budgets={budgets} 
+        setBudgets={setBudgets}
+      />
+      <GoalModal 
+        isOpen={isGoalModalOpen} 
+        onClose={() => setIsGoalModalOpen(false)}
+        goals={goals}
+        setGoals={setGoals}
+      />
+
     </div>
   );
 };

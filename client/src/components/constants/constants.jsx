@@ -17,7 +17,47 @@ export const COUNTRIES = [
   { name: 'Japan', code: 'JP', flag: '🇯🇵', dialCode: '+81' },
   { name: 'China', code: 'CN', flag: '🇨🇳', dialCode: '+86' },
 ];
+export const CATEGORIES = [
+  { name: 'Food', icon: '🍔' },
+  { name: 'Transport', icon: '🚗' },
+  { name: 'Shopping', icon: '🛍️' },
+  { name: 'Housing', icon: '🏠' },
+  { name: 'Entertainment', icon: '🎬' },
+  { name: 'Health', icon: '🏥' },
+  { name: 'Utilities', icon: '⚡' },
+  { name: 'Education', icon: '📚' },
+  { name: 'Others', icon: '📦' },
+];
 
+export const INITIAL_BUDGETS = [
+  {
+    id: '1',
+    category: 'Food',
+    icon: '🍔',
+    limit: 5000,
+    spent: 3400,
+    period: 'MONTHLY',
+    alertThreshold: 80
+  },
+  {
+    id: '2',
+    category: 'Transport',
+    icon: '🚗',
+    limit: 2000,
+    spent: 1850,
+    period: 'WEEKLY',
+    alertThreshold: 90
+  },
+  {
+    id: '3',
+    category: 'Entertainment',
+    icon: '🎬',
+    limit: 1500,
+    spent: 400,
+    period: 'MONTHLY',
+    alertThreshold: 75
+  }
+];
 export const JetonLogo = () => (
   <svg width="120" height="40" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
     <text 
